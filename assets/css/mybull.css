@@ -243,16 +243,18 @@ code {display:inline-block;font-size:.9rem;overflow-wrap:anywhere;font-weight:50
 
 /* Product families */
 .mb-family {display:flex;flex-direction:column}
+.mb-family .mb-card-link {flex:0 0 auto}
 .mb-family .mb-card-body {padding:20px 0 16px;gap:6px}
-.mb-family h3 {font-size:clamp(1.1rem,1.43vw,1.4rem)}
+.mb-family h3 {font-size:clamp(1.06rem,1.32vw,1.34rem)}
 .mb-family .mb-card-body p {margin:0}
 .mb-family .mb-card-link:hover h3,.mb-family-models a:hover {color:var(--mb-accent)}
-.mb-family-models {display:flex;flex-wrap:wrap;gap:7px 12px;list-style:none;border-top:1px solid var(--mb-border);padding:15px 0 0;font:500 .82rem/1.45 var(--mb-mono)}
-.mb-family-models a {display:flex;align-items:baseline;gap:5px}
-.mb-family-models strong {font-weight:500}
-.mb-family-models a>span:last-child {color:var(--mb-muted);font-size:.74rem}
-.mb-slash {color:#A4A8B1;margin-right:5px}
-.mb-family-models li:first-child .mb-slash {display:none}
+.mb-family-models {display:flex;flex-direction:column;gap:0;list-style:none;border-top:1px solid var(--mb-border);padding:8px 0 0;font:500 .82rem/1.45 var(--mb-mono)}
+.mb-family-models li {border-bottom:1px solid #EEF0F3}
+.mb-family-models li:last-child {border-bottom:0}
+.mb-family-models a {display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0}
+.mb-family-models strong {font-weight:500;white-space:nowrap}
+.mb-family-models a>span:last-child {color:var(--mb-muted);font-size:.76rem;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.mb-slash {display:none}
 
 /* Field footage and applications */
 /* Field footage and fleet software */
@@ -1053,7 +1055,8 @@ html:has(.mb-search-dialog[open]) {overflow:hidden}
   .mb-showcase-band .mb-btn {flex:1;white-space:nowrap}
   .mb-grid-4 {gap:32px}
   .mb-family .mb-card-body {padding-block:14px}
-  .mb-family-models {gap:6px 10px}
+  .mb-family-models {gap:0}
+  .mb-family-models a {min-height:44px;align-items:center}
   .mb-case-gallery,.mb-guide-cards,.mb-benefit-grid {grid-template-columns:minmax(0,1fr)}
   .mb-case-tile {aspect-ratio:1.6}
   .mb-video-pills {gap:0 12px}
