@@ -13,6 +13,16 @@
   }[lang] || {});
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function enter(node) {
+    if (!node || motion.matches) return;
+    // Commit the removed class before replaying an interrupted entrance.
+    if (node.classList.contains('mb-fade-slide-in')) {
+      node.classList.remove('mb-fade-slide-in');
+      void getComputedStyle(node).animationName;
+    }
+    node.classList.add('mb-fade-slide-in');
+  }
   const params = new URLSearchParams(location.search);
   const setText = (selector, value, root) => {
     const node = one(selector, root);
@@ -32,6 +42,8 @@
     const menu = one('[data-nav-menu]');
     if (!toggle || !menu) return;
     const expanders = all('[data-menu-expand]', menu);
+    const items = all('.mb-nav-item', menu);
+    const desktop = matchMedia('(min-width: 1081px)');
     const expand = current => expanders.forEach(button => {
       button.setAttribute('aria-expanded', button === current);
       button.parentElement.classList.toggle('is-open', button === current);
@@ -42,15 +54,23 @@
       if (!open) expand(null);
     };
     toggle.addEventListener('click', () => drawer(!menu.classList.contains('is-open')));
-    expanders.forEach(b => b.addEventListener('click', () =>
-      expand(b.getAttribute('aria-expanded') === 'true' ? null : b)));
+    expanders.forEach(b => b.addEventListener('click', () => {
+      const closing = b.getAttribute('aria-expanded') === 'true';
+      b.parentElement.classList.toggle('is-dismissed', desktop.matches && closing);
+      expand(closing ? null : b);
+    }));
     document.addEventListener('click', e => {
       if (toggle.contains(e.target)) return;
       if (!menu.contains(e.target) || e.target.closest('a')) drawer(false);
     });
-    all('.mb-nav-item',menu).forEach(item => {
+    items.forEach(item => {
       const collapseOthers = () => {
+        item.classList.remove('is-dismissed');
         if (!item.classList.contains('is-open')) expand(null);
+        // A clicked trigger can retain focus while the pointer opens a sibling.
+        if (desktop.matches) items.forEach(other => {
+          if (other !== item && other.matches(':hover,:focus-within')) other.classList.add('is-dismissed');
+        });
       };
       item.addEventListener('focusin',collapseOthers);
       item.addEventListener('pointerenter', e => {
@@ -63,10 +83,14 @@
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       if (menu.classList.contains('is-open')) toggle.focus();
-      else expanders.find(b => b.getAttribute('aria-expanded') === 'true')?.focus();
+      else if (desktop.matches) {
+        const item = one('.mb-nav-item:is(.is-open,:focus-within,:hover):not(.is-dismissed)',menu);
+        if (item?.contains(document.activeElement)) one('[data-menu-expand]',item)?.focus();
+        item?.classList.add('is-dismissed');
+      }
       drawer(false);
     });
-    matchMedia('(min-width: 1081px)').addEventListener('change', () => drawer(false));
+    desktop.addEventListener('change', () => drawer(false));
   }
 
   function siteSearch() {
@@ -203,18 +227,59 @@
       slides[0].before(track);
       track.append(...slides);
     }
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function cloneSlide(slide, edge) {
+      if (one(`[data-hero-clone="${edge}"]`, track)) return;
+      const clone = slide.cloneNode(true);
+      clone.className = 'mb-hero-slide mb-hero-clone';
+      clone.removeAttribute('data-hero-slide');
+      clone.dataset.heroClone = edge;
+      clone.inert = true;
+      clone.setAttribute('aria-hidden', 'true');
+      all('[id]',clone).forEach(el => el.removeAttribute('id'));
+      one('[data-open-brand-film]',clone)?.removeAttribute('data-open-brand-film');
+      // Keep a single page heading. The duplicate renders identically at both breakpoints.
+      const title = one('h1',clone);
+      if (title) {
+        const duplicate = document.createElement('h2');
+        duplicate.className = 'mb-hero-first-title';
+        duplicate.append(...title.childNodes);
+        title.replaceWith(duplicate);
+      }
+      if (edge === 'last') track.prepend(clone);
+      else track.append(clone);
+    }
+    cloneSlide(slides.at(-1), 'last');
+    cloneSlide(slides[0], 'first');
     const film = one('[data-brand-film-modal]');
-    let index = 0, requested = 0, timer, touch;
-    let hovered = false;
+    const dwell = 6000;
+    root.style.setProperty('--mb-hero-dwell', dwell + 'ms');
+    let index = 0, requested = 0, timer, touch, snapTimer;
+    let hovered = false, wrapping = false;
+    const move = position => { track.style.transform = `translateX(${-position * 100}%)`; };
+
+    function snap() {
+      clearTimeout(snapTimer);
+      wrapping = false;
+      track.style.transition = 'none';
+      move(index + 1);
+      // Commit the real slide before allowing another transition in the same frame.
+      void track.offsetWidth;
+      track.style.removeProperty('transition');
+    }
+    track.addEventListener('transitionend', event => {
+      if (wrapping && event.target === track && event.propertyName === 'transform') snap();
+    });
+    snap();
 
     function schedule() {
       clearTimeout(timer);
-      if (hovered || touch || document.hidden || motion.matches || film?.open || root.matches(':focus-within')) return;
-      timer = setTimeout(() => change(index + 1), 6000);
+      const paused = hovered || touch || document.hidden || motion.matches || film?.open || root.matches(':focus-within');
+      root.classList.toggle('is-playing', !paused);
+      if (!paused) timer = setTimeout(() => change(index + 1), dwell);
     }
 
     async function change(next) {
+      if (wrapping) snap();
       const target = (next + slides.length) % slides.length;
       requested = target;
       const photo = one('img', slides[target]);
@@ -225,8 +290,15 @@
         if (target !== requested || film?.open) return;
       }
       if (slides[index].contains(document.activeElement)) root.focus({preventScroll:true});
+      const forward = index === slides.length - 1 && target === 0;
+      const backward = index === 0 && target === slides.length - 1;
       index = target;
-      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      wrapping = !motion.matches && (forward || backward);
+      if (wrapping) {
+        move(forward ? slides.length + 1 : 0);
+        // A hidden tab or a reduced-motion change may suppress transitionend.
+        snapTimer = setTimeout(snap, 800);
+      } else move(index + 1);
       slides.forEach((slide,i) => {
         const active = i === index;
         slide.inert = !active;
@@ -271,7 +343,10 @@
       schedule();
     });
     film?.addEventListener('close', schedule);
-    motion.addEventListener('change', schedule);
+    motion.addEventListener('change', () => {
+      if (motion.matches && wrapping) snap();
+      schedule();
+    });
     change(0);
   }
 
@@ -314,10 +389,12 @@
     const buttons = belongs('[data-tab-btn]');
     const panels = belongs('[data-tab-panel]');
     function show(button) {
+      const changed = button.getAttribute('aria-selected') === 'false';
       select(buttons, button);
       panels.forEach(panel => {
         panel.hidden = panel.dataset.tabPanel !== button.dataset.tabBtn;
         panel.classList.toggle('is-active', !panel.hidden);
+        if (changed && !panel.hidden) enter(panel);
       });
     }
     bindChoices(buttons, show);
@@ -333,11 +410,13 @@
     const hashes = {all:'#insights', news:'#news', blog:'#guides'};
     function show(button) {
       const type = button.dataset.insightFilter;
+      const changed = grid.getAttribute('aria-labelledby') !== button.id;
       select(buttons, button);
       grid.setAttribute('aria-labelledby', button.id);
       cards.forEach(card => {
         card.hidden = type !== 'all' && card.dataset.insightType !== type;
       });
+      if (changed) enter(grid);
     }
     function fromHash() {
       const hash = location.hash || hashes.all;
@@ -369,22 +448,28 @@
     const image = one('[data-hero-model-img]', root);
     const link = one('[data-hero-model-link]', root);
     if (!buttons.length || !image || !link) return;
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const copy = one('[data-hero-model-name]', root)?.parentElement;
+    const cached = new Set([image.src]);
+    const preload = button => {
+      const src = new URL(button.dataset.src, document.baseURI).href;
+      if (cached.has(src)) return;
+      cached.add(src);
+      const photo = new Image();
+      photo.fetchPriority = 'low';
+      photo.src = src;
+    };
+    buttons.forEach(button => button.addEventListener('pointerenter', () => preload(button), {once:true}));
+    if (!navigator.connection?.saveData) {
+      const warm = () => buttons.forEach(preload);
+      if (window.requestIdleCallback) requestIdleCallback(warm, {timeout:2500});
+      else setTimeout(warm, 1200);
+    }
     let request = 0;
     bindChoices(buttons, async button => {
-      // Keep the current vehicle, link and specs together until the next render is ready.
-      const id = ++request;
       if (button.getAttribute('aria-pressed') === 'true') return;
+      const id = ++request;
       const {src, alt, href, model, category, capacity, dimensions, accuracy, environment} = button.dataset;
-      const next = new Image();
-      next.src = src;
-      try {
-        if (next.decode) await next.decode();
-      } catch {
-        if (request === id) location.assign(href);
-        return;
-      }
-      if (request !== id) return;
+      // All observable state changes in the click handler. Decode gates only the effect.
       select(buttons, button);
       swap(image, button, src, alt || model);
       link.href = href;
@@ -394,7 +479,10 @@
       setText('[data-hero-capacity]', capacity, root);
       setText('[data-hero-dimensions]', dimensions, root);
       setText('[data-hero-accuracy]', accuracy, root);
-      if (!reducedMotion.matches) image.animate?.([{opacity:0.55}, {opacity:1}], {duration:180, easing:'ease-out'});
+      enter(copy);
+      if (motion.matches) return;
+      try { await image.decode?.(); } catch { return; }
+      if (request === id) enter(image);
     });
   }
 
@@ -435,16 +523,91 @@
     };
   }
 
+  function videoControls(video, toggle) {
+    const player = video.closest('.mb-video') || video.parentElement;
+    let bar = one('.mb-video-bar', player);
+    if (!bar) {
+      // Older WordPress markup has only the localized play/pause button.
+      bar = document.createElement('div');
+      bar.className = 'mb-video-bar';
+      if (toggle) bar.append(toggle);
+      const [seekLabel,rateLabel,fullLabel] = {
+        zh:['调整播放进度','播放速度','全屏'],
+        ja:['再生位置を変更','再生速度','全画面表示']
+      }[lang] || ['Seek video','Playback speed','Full screen'];
+      bar.insertAdjacentHTML('beforeend', `
+        <input type="range" class="mb-video-seek" data-video-seek min="0" max="1000" value="0" aria-label="${seekLabel}">
+        <span class="mb-video-time" data-video-time>0:00 / 0:00</span>
+        <button type="button" data-video-rate aria-label="${rateLabel}">1×</button>
+        <button type="button" data-video-fullscreen aria-label="${fullLabel}" aria-pressed="false"></button>`);
+      player.append(bar);
+    }
+    const seek = one('[data-video-seek]',bar);
+    const time = one('[data-video-time]',bar);
+    const rate = one('[data-video-rate]',bar);
+    const fullscreen = one('[data-video-fullscreen]',bar);
+    const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
+    function syncTime() {
+      const duration = video.readyState && Number.isFinite(video.duration) ? video.duration : 0;
+      const current = duration ? video.currentTime : 0;
+      seek.value = duration ? Math.round(current / duration * 1000) : 0;
+      seek.style.setProperty('--mb-progress', seek.value / 10 + '%');
+      const label = clock(current) + ' / ' + clock(duration);
+      if (time.textContent !== label) time.textContent = label;
+      seek.setAttribute('aria-valuetext',label);
+    }
+    seek.addEventListener('input', () => {
+      if (Number.isFinite(video.duration)) video.currentTime = video.duration * seek.valueAsNumber / 1000;
+      syncTime();
+    });
+    for (const event of ['timeupdate','loadedmetadata','durationchange','emptied','seeked']) {
+      video.addEventListener(event, syncTime);
+    }
+    syncTime();
+
+    const speeds = [1,1.5,2,.5];
+    const label = rate.getAttribute('aria-label');
+    let speed = 0;
+    function syncRate() {
+      video.defaultPlaybackRate = video.playbackRate = speeds[speed];
+      rate.textContent = speeds[speed] + '×';
+      rate.setAttribute('aria-label',label + ' ' + rate.textContent);
+    }
+    rate.addEventListener('click', () => {
+      speed = (speed + 1) % speeds.length;
+      syncRate();
+    });
+    video.addEventListener('loadedmetadata', syncRate);
+    syncRate();
+    if (fullscreen) {
+      fullscreen.hidden = !document.fullscreenEnabled || !player.requestFullscreen;
+      fullscreen.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement === player) await document.exitFullscreen();
+          else await player.requestFullscreen();
+        } catch { /* Some embedded browsers deny fullscreen. */ }
+      });
+      player.addEventListener('fullscreenchange', () =>
+        fullscreen.setAttribute('aria-pressed',document.fullscreenElement === player));
+    }
+    return syncTime;
+  }
+
   function videoPlayer(video, toggle) {
     const source = one('source', video);
+    const syncTime = videoControls(video, toggle);
     const syncToggle = () => {
       if (toggle) toggle.textContent = video.paused ? homeSections.play || 'Play' : homeSections.pause || 'Pause';
     };
     const play = () => video.play().catch(syncToggle);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.autoplay = false;
-      video.pause();
-    }
+    const respectMotion = () => {
+      if (motion.matches) {
+        video.autoplay = false;
+        video.pause();
+      }
+    };
+    respectMotion();
+    motion.addEventListener('change', respectMotion);
     video.addEventListener('play', syncToggle);
     video.addEventListener('pause', syncToggle);
     toggle?.addEventListener('click', () => video.paused ? play() : video.pause());
@@ -455,7 +618,8 @@
       video.setAttribute('aria-label', title);
       (source || video).src = src || btn.dataset.src;
       video.load();
-      play();
+      syncTime();
+      if (!motion.matches) play();
     };
   }
 
@@ -471,6 +635,7 @@
       showScene(btn, title);
       setText('[data-scenario-title]', title);
       setText('[data-scenario-caption]', caption || '');
+      enter(one('[data-scenario-caption]'));
     });
   }
 
@@ -685,10 +850,118 @@
     return messages[type]?.[lang];
   }
 
+  function conversion(event, details) {
+    // A missing or failing third-party script must never change a form's outcome.
+    try {
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push({event,lang,...details});
+      else if (typeof window.gtag === 'function') window.gtag('event',event,{lang,...details});
+    } catch { /* Analytics is optional. */ }
+  }
+
+  function contactClick(event) {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    let channel;
+    if (link.protocol === 'mailto:') channel = 'email';
+    else if (link.protocol === 'tel:') channel = 'phone';
+    else if (link.protocol === 'whatsapp:' || /(^|\.)(wa\.me|whatsapp\.com)$/.test(link.hostname)) channel = 'whatsapp';
+    if (channel) conversion('mybull_contact_click',{channel});
+  }
+
+  const typoDomains = {
+    'gmial.com':'gmail.com', 'gmal.com':'gmail.com', 'gamil.com':'gmail.com', 'gnail.com':'gmail.com',
+    'hotmial.com':'hotmail.com', 'outlok.com':'outlook.com', 'yaho.com':'yahoo.com',
+    'qq.con':'qq.com', '163.con':'163.com', 'icloud.con':'icloud.com'
+  };
+  const fieldText = {
+    zh:{empty:'请填写此项。',invalid:'请输入有效的电子邮箱地址。',suggest:email => `您是指 ${email} 吗？`},
+    ja:{empty:'この項目を入力してください。',invalid:'有効なメールアドレスを入力してください。',suggest:email => `${email} の入力ミスではありませんか？`}
+  }[lang] || {empty:'This field is required.',invalid:'Enter a valid email address.',suggest:email => `Did you mean ${email}?`};
+
+  function emailSuggestion(input, id) {
+    // Keep the fix button outside the label while preserving the same grid cell.
+    const label = input.closest('label.mb-field');
+    if (label) {
+      const cell = document.createElement('div');
+      cell.className = label.className;
+      label.removeAttribute('class');
+      input.id ||= id;
+      label.htmlFor = input.id;
+      label.before(cell);
+      cell.append(label,input);
+    }
+    let hint;
+    const clear = () => { hint?.remove(); hint = null; };
+    input.addEventListener('input',clear);
+    input.addEventListener('blur', () => {
+      if (!input.validity.valid || hint) return;
+      const [local,domain] = input.value.trim().split('@');
+      const corrected = typoDomains[domain?.toLowerCase()];
+      if (!corrected) return;
+      const address = local + '@' + corrected;
+      hint = document.createElement('button');
+      hint.type = 'button';
+      hint.className = 'mb-email-hint';
+      hint.textContent = fieldText.suggest(address);
+      hint.addEventListener('click', () => {
+        input.value = address;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        input.focus({preventScroll:true});
+      });
+      input.after(hint);
+    });
+  }
+
+  function formValidation(form) {
+    form.noValidate = true;
+    const fields = all('input[required]',form);
+    const prefix = 'mb-form-' + [...document.forms].indexOf(form) + '-';
+    function validate(input) {
+      const value = input.value.trim();
+      const email = input.type === 'email';
+      input.setCustomValidity('');
+      const message = !value ? fieldText.empty :
+        email && (!input.validity.valid || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value)) ? fieldText.invalid : '';
+      input.setCustomValidity(message);
+      input.classList.toggle('is-invalid', !!message);
+      const id = prefix + input.name + '-error';
+      let error = document.getElementById(id);
+      if (message) {
+        input.setAttribute('aria-invalid','true');
+        input.setAttribute('aria-describedby',id);
+        if (!error) {
+          error = document.createElement('span');
+          error.id = id;
+          error.className = 'mb-field-error';
+          error.setAttribute('role','alert');
+          input.after(error);
+        }
+        if (error.textContent !== message) error.textContent = message;
+      } else if (error) {
+        error.remove();
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    }
+    fields.forEach(input => {
+      input.addEventListener('blur', () => validate(input));
+      input.addEventListener('input', () => {
+        if (input.classList.contains('is-invalid')) validate(input);
+      });
+      if (input.type === 'email') emailSuggestion(input,prefix + input.name);
+    });
+    return () => {
+      fields.forEach(validate);
+      const invalid = one(':invalid',form);
+      if (invalid) invalid.focus();
+      return !invalid;
+    };
+  }
+
   function inquiry(form) {
     const status = one('[data-rfq-status]',form) || one('[data-rfq-status]');
     const send = one('[type="submit"]',form);
-    const email = one('input[type="email"]',form);
+    const valid = formValidation(form);
     for (const [key,name] of [['model','model'],['industry','industry'],['roi','notes']]) {
       const field = form.elements.namedItem(name);
       const value = params.get(key)?.trim().slice(0,name === 'notes' ? 4000 : 200);
@@ -706,7 +979,6 @@
       const prefix = partnerRequest(params.get('inquiryType'));
       if (prefix) notes.value = prefix + '\n';
     }
-    form.noValidate = true;
     const original = send ? [...send.childNodes] : [];
     const required = rfq.errRequired || 'Enter your name, valid work email, company and country.';
     const network = rfq.errNetwork || 'Could not confirm your submission. Check your connection and try again.';
@@ -717,16 +989,10 @@
       status.textContent = message;
       status.focus();
     };
-    form.addEventListener('input',e => e.target.setCustomValidity?.(''));
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (send?.disabled) return;
-      all('[required]',form).forEach(el => {
-        el.setCustomValidity(el.value.trim() ? '' : required);
-      });
-      if (email && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email.value.trim()))
-        email.setCustomValidity(required);
-      if (!form.reportValidity()) return;
+      if (send?.disabled || !valid()) return;
+      const values = Object.fromEntries(new FormData(form));
       if (send) {
         send.disabled = true;
         send.textContent = rfq.submitting || 'Submitting…';
@@ -741,7 +1007,7 @@
       try {
         const response = await fetch(config.endpoint || form.dataset.endpoint || config.restUrl, {
           method:'POST', headers, signal:controller.signal,
-          body:JSON.stringify({...Object.fromEntries(new FormData(form)),lang})
+          body:JSON.stringify({...values,lang})
         });
         const data = await response.json();
         if (!response.ok || !(data.ok || data.success)) {
@@ -749,7 +1015,7 @@
           return;
         }
         success = true;
-        form.reset();
+        conversion('mybull_rfq_submit',{model:values.model || '',industry:values.industry || ''});
         form.classList.add('is-submitted');
         const id = data.id || data.data?.id;
         notify('success',id && rfq.successPrefix ? rfq.successPrefix + id + rfq.successSuffix :
@@ -767,11 +1033,32 @@
     });
   }
 
+  function liveShareURL() {
+    return /^https?:$/.test(location.protocol) && location.hostname !== 'example.test'
+      ? location.origin + location.pathname : '';
+  }
+
+  function shareLinks(bar) {
+    const url = liveShareURL();
+    if (!url) return;
+    bar.dataset.url = url;
+    const button = one('[data-share-copy]',bar);
+    if (button) button.dataset.url = url;
+    const title = document.title;
+    const query = params => new URLSearchParams(params).toString().replaceAll('+','%20');
+    for (const link of all('a[href]',bar)) {
+      if (link.protocol === 'mailto:') link.href = 'mailto:?' + query({subject:title,body:url});
+      else if (/(^|\.)linkedin\.com$/.test(link.hostname)) link.href = 'https://www.linkedin.com/sharing/share-offsite/?' + query({url});
+      else if (/(^|\.)(twitter|x)\.com$/.test(link.hostname)) link.href = 'https://x.com/intent/tweet?' + query({url,text:title});
+      else if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(link.hostname)) link.href = 'https://api.whatsapp.com/send?' + query({text:title+' '+url});
+    }
+  }
+
   function shareCopy(button) {
     const label = button.textContent;
     let reset;
     button.addEventListener('click', async () => {
-      const url = button.dataset.url || button.dataset.shareCopy || button.closest('[data-share-bar]')?.dataset.url ||
+      const url = liveShareURL() || button.dataset.url || button.dataset.shareCopy || button.closest('[data-share-bar]')?.dataset.url ||
         one('link[rel=canonical]')?.href || location.href;
       clearTimeout(reset);
       try {
@@ -794,7 +1081,11 @@
         }
       }
       button.textContent = share.copied === 'リンクをコピーしました' ? 'コピーしました' : share.copied || 'Copied';
-      reset = setTimeout(() => { button.textContent = label; },2000);
+      button.classList.add('is-copied');
+      reset = setTimeout(() => {
+        button.classList.remove('is-copied');
+        button.textContent = label;
+      },2000);
     });
   }
 
@@ -884,20 +1175,13 @@
     printBtn?.addEventListener('click', () => downloadSpecSheetFile(one('[data-spec-sheet]')));
 
     if (form) {
-      form.noValidate = true;
-      form.addEventListener('input', e => e.target.setCustomValidity?.(''));
+      const valid = formValidation(form);
       form.addEventListener('submit', async e => {
         e.preventDefault();
-        if (send?.disabled) return;
+        if (send?.disabled || !valid()) return;
         const emailEl = one('input[name="email"]', form);
         const companyEl = one('input[name="company"]', form);
         const countryEl = one('input[name="country"]', form);
-        all('[required]', form).forEach(el => {
-          el.setCustomValidity(el.value.trim() ? '' : required);
-        });
-        if (emailEl && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(emailEl.value.trim()))
-          emailEl.setCustomValidity(required);
-        if (!form.reportValidity()) return;
 
         const email = emailEl.value.trim();
         const company = companyEl.value.trim();
@@ -936,8 +1220,8 @@
             return;
           }
           markUnlocked();
-          form.reset();
           showUnlocked();
+          conversion('mybull_pdf_unlock',{model:current.model,pdf:current.pdfUrl});
         } catch {
           notify('error', network);
         } finally {
@@ -953,6 +1237,7 @@
   }
 
   function init() {
+    document.addEventListener('click',contactClick);
     navigation();
     siteSearch();
     cookiePreferences();
@@ -960,6 +1245,7 @@
     heroHeader();
     brandFilm();
     all('[data-hero-slider]').forEach(heroSlider);
+    all('[data-share-bar]').forEach(shareLinks);
     all('[data-share-copy]').forEach(shareCopy);
     all('.mb-hero, .mb-studio-showcase').forEach(heroModels);
     all('[data-tab-group]').forEach(tabs);
