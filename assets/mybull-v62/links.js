@@ -17,13 +17,13 @@ const routes={
 }
 const labels={
  zh:{compute:'算力 · 服务器转运',appliance:'家电 · 洗衣机牵引',chemical:'化工 · 防爆叉车搬运',daily:'日化 · 整托装车',food:'食品饮料 · 产线接驳',airport:'机场 · 货运牵引',energy:'新能源 · 电池包转运',company:'企业简介',C20:'TMN-C20 无人平板车',C30:'TMN-C30 无人平板车',T60:'TMN-T60-CE 无人牵引车',T40:'TMN-T40 无人牵引车',T100:'TMN-T100 无人牵引车',T250:'TMN-T250 机场牵引车',FP20:'TMN-FP20 无人叉车','FP20-Ex':'TMN-FP20-Ex 防爆叉车'},
- en:{compute:'Server transport',appliance:'Appliance manufacturing',chemical:'Chemical handling',daily:'Household goods',food:'Food and beverage',airport:'Airport cargo',energy:'Battery pack transport',company:'About MyBull',C20:'TMN-C20 flatbed AMR',C30:'TMN-C30 flatbed AMR',T60:'TMN-T60-CE tow tractor',T40:'TMN-T40 tow tractor',T100:'TMN-T100 tow tractor',T250:'TMN-T250 airport tug',FP20:'TMN-FP20 forklift','FP20-Ex':'TMN-FP20-Ex forklift'},
- ja:{compute:'サーバー搬送',appliance:'家電製造・洗濯機搬送',chemical:'化学品の防爆搬送',daily:'日用品の積み込み',food:'食品・飲料のライン搬送',airport:'空港貨物のけん引',energy:'バッテリーパック搬送',company:'企業情報',C20:'TMN-C20 無人平台車',C30:'TMN-C30 無人平台車',T60:'TMN-T60-CE 無人けん引車',T40:'TMN-T40 無人けん引車',T100:'TMN-T100 無人けん引車',T250:'TMN-T250 空港用けん引車',FP20:'TMN-FP20 無人フォークリフト','FP20-Ex':'TMN-FP20-Ex 防爆フォークリフト'}
+ en:{compute:'Server transport',appliance:'Appliance manufacturing',chemical:'Chemical handling',daily:'Household goods',food:'Food and beverage',airport:'Airport cargo',energy:'Battery pack transport',company:'About MyBull',C20:'TMN-C20 flatbed AMR',C30:'TMN-C30 flatbed AMR',T60:'TMN-T60-CE tow tractor',T40:'TMN-T40 tow tractor',T100:'TMN-T100 tow tractor',T250:'TMN-T250 airport tow tractor',FP20:'TMN-FP20 forklift','FP20-Ex':'TMN-FP20-Ex · Explosion-proof'},
+ ja:{compute:'サーバー搬送',appliance:'家電製造・洗濯機搬送',chemical:'化学品の防爆搬送',daily:'日用品の積み込み',food:'食品・飲料のライン搬送',airport:'空港貨物のけん引',energy:'バッテリーパック搬送',company:'企業情報',C20:'TMN-C20 無人平台車',C30:'TMN-C30 双方向AGV',T60:'TMN-T60-CE 無人牽引車',T40:'TMN-T40 無人牽引車',T100:'TMN-T100 無人牽引車',T250:'TMN-T250 空港用牽引車',FP20:'TMN-FP20 無人フォークリフト','FP20-Ex':'TMN-FP20-Ex 防爆フォークリフト'}
 }
 const signs={
- zh:{},
+ zh:{'AIR CARGO':'航空货运','BATTERY   /   OUT':'电池包出库','BATTERY   /   IN':'电池包入库'},
  en:{'化工月台':'CHEMICALS','算力设备   /   IDC':'DATA CENTER','日化成品':'HOME CARE','家电':'APPLIANCES','饮品包装线':'BEVERAGES','A   接货':'A · IN','B   卸货':'B · OUT'},
- ja:{'化工月台':'化学品搬入口','算力设备   /   IDC':'データセンター','日化成品':'日用品','家电':'家電','饮品包装线':'飲料包装ライン','A   接货':'A   入荷','B   卸货':'B   出荷'}
+ ja:{'AIR CARGO':'航空貨物','BATTERY   /   OUT':'バッテリー出庫','BATTERY   /   IN':'バッテリー入庫','化工月台':'化学品搬入口','算力设备   /   IDC':'データセンター','日化成品':'日用品','家电':'家電','饮品包装线':'飲料包装ライン','A   接货':'A   入荷','B   卸货':'B   出荷'}
 }
 const alt={
  zh:'铁木牛无人车在机场、新能源、家电、食品、算力、日化与化工场景协同作业',
