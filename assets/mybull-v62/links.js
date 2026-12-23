@@ -1,20 +1,10 @@
-/* 铁木牛官网路由。首次接入新站时，将 profile 改为 wordpress 并核对站点根路径。 */
+/* MyBull scene links and signs. The page determines the locale, the script URL determines the deployment prefix. */
 (()=>{
-const profile=document.currentScript?.dataset.profile||'public'
-const base='https://www.mybull.com/'
-const lang='/mybull-preview/zh'
-const live={
- compute:'UnmannedFlatbedTruck/list.aspx',appliance:'UnmannedTractor/list.aspx',chemical:'UnmannedForklift/info.aspx?itemid=67',food:'UnmannedFlatbedTruck/info.aspx?itemid=69',daily:'DailyChemicalIndustry/index.aspx','FP20-Ex':'UnmannedForklift/info.aspx?itemid=67',
- airport:'AirportIndustry/index.aspx', auto:'AutomotiveIndustry/index.aspx', solar:'PhotovoltaicIndustry/index.aspx',
- pharma:'yyy/index.aspx', energy:'NewEnergyIndustry/index.aspx', fiber:'ChemicalFiberIndustry/index.aspx', dock:'UnmannedForklift/list.aspx',
- company:'LearnUs/index.aspx', cases:'Solution/list.aspx', solutions:'Solution/list.aspx#solu2',
- contact:'ContactUs/index.aspx', news:'CorporateNews/list.aspx', media:'MediaCoverage/list.aspx',
- products:'UnmannedTractor/list.aspx',tow:'UnmannedTractor/list.aspx',lift:'UnmannedForklift/list.aspx',flat:'UnmannedFlatbedTruck/list.aspx',
- C20:'UnmannedFlatbedTruck/info.aspx?itemid=69',C30:'UnmannedFlatbedTruck/list.aspx',FP20:'UnmannedForklift/info.aspx?itemid=68',
- T40:'UnmannedTractor/info.aspx?itemid=9',T60:'UnmannedTractor/info.aspx?itemid=8',T100:'UnmannedTractor/info.aspx?itemid=1',T250:'UnmannedTractor/list.aspx',T400:'UnmannedTractor/info.aspx?itemid=10',
- en:'en/index.aspx',ja:'jp/index.aspx'
-}
-const wordpress={
+const script=document.currentScript
+const locale=({ja:'ja',zh:'zh',en:'en'})[(document.documentElement.lang||'zh').toLowerCase().split('-')[0]]||'en'
+const base=script?.dataset.siteRoot ?? (script?.src && new URL(script.src).pathname.startsWith('/mybull-preview/')?'/mybull-preview':'')
+const prefix=base.replace(/\/$/,'')+(locale==='en'?'':'/'+locale)
+const routes={
  compute:'/autonomous-flatbed-amrs/3-ton-roller-flatbed-tmn-c30/',appliance:'/autonomous-tow-tractors/4-ton-all-weather-tmn-t40/',chemical:'/solutions/chemical-explosion-proof/',food:'/autonomous-flatbed-amrs/2-ton-roller-flatbed-tmn-c20/',daily:'/autonomous-tow-tractors/10-ton-cabless-tmn-t100/','FP20-Ex':'/autonomous-forklifts/explosion-proof-forklift-tmn-fp20-ex/',
  airport:'/solutions/airport-cargo-towing/',auto:'/solutions/automotive-manufacturing/',solar:'/solutions/photovoltaic-new-energy/',
  pharma:'/solutions/pharmaceutical-cleanroom/',energy:'/solutions/automotive-manufacturing/',fiber:'/solutions/',dock:'/autonomous-forklifts/',
@@ -25,10 +15,20 @@ const wordpress={
  T60:'/autonomous-tow-tractors/6-ton-ce-certified-tmn-t60-ce/',T100:'/autonomous-tow-tractors/10-ton-cabless-tmn-t100/',
  T250:'/autonomous-tow-tractors/25-ton-airport-cargo-tmn-t250/',T400:'/autonomous-tow-tractors/40-ton-heavy-duty-tmn-t400/'
 }
-const labels={compute:'算力 · 服务器转运',appliance:'家电 · 洗衣机牵引',chemical:'化工 · 防爆叉车搬运',daily:'日化 · 整托装车',food:'食品饮料 · 产线接驳','FP20-Ex':'防爆型无人叉车',airport:'机场 · 货运牵引',auto:'汽车制造解决方案',solar:'光伏行业解决方案',pharma:'医药行业解决方案',energy:'新能源 · 电池包转运',fiber:'化纤行业解决方案',dock:'无人叉车系列',company:'企业简介',
- C20:'TMN-C20 无人平板车',C30:'TMN-C30 · 平板车系列',T60:'TMN-T60 · 6 吨牵引车',T40:'TMN-T40 无人牵引车',T100:'TMN-T100 无人牵引车',T250:'TMN-T250 · 牵引车系列',T400:'TMN-T400 无人牵引车',FP20:'TMN-FP20 无人叉车',
- tow:'无人牵引车',lift:'无人叉车',flat:'无人平板车',products:'产品中心',contact:'联系我们',cases:'客户案例',solutions:'解决方案',news:'企业新闻',media:'媒体报道',en:'English',ja:'日本語'}
-if(profile==='wordpress')Object.assign(labels,{T250:'TMN-T250 机场牵引车',C30:'TMN-C30 无人平板车',T60:'TMN-T60-CE 无人牵引车',fiber:'行业解决方案',energy:'新能源 · 电池包转运','FP20-Ex':'TMN-FP20-Ex 防爆叉车'})
-const url=key=>profile==='wordpress'&&wordpress[key]?lang+wordpress[key]:new URL(live[key],base).href
-window.MyBullHome={url,labels,profile}
+const labels={
+ zh:{compute:'算力 · 服务器转运',appliance:'家电 · 洗衣机牵引',chemical:'化工 · 防爆叉车搬运',daily:'日化 · 整托装车',food:'食品饮料 · 产线接驳',airport:'机场 · 货运牵引',energy:'新能源 · 电池包转运',company:'企业简介',C20:'TMN-C20 无人平板车',C30:'TMN-C30 无人平板车',T60:'TMN-T60-CE 无人牵引车',T40:'TMN-T40 无人牵引车',T100:'TMN-T100 无人牵引车',T250:'TMN-T250 机场牵引车',FP20:'TMN-FP20 无人叉车','FP20-Ex':'TMN-FP20-Ex 防爆叉车'},
+ en:{compute:'Server transport',appliance:'Appliance manufacturing',chemical:'Chemical handling',daily:'Household goods',food:'Food and beverage',airport:'Airport cargo',energy:'Battery pack transport',company:'About MyBull',C20:'TMN-C20 flatbed AMR',C30:'TMN-C30 flatbed AMR',T60:'TMN-T60-CE tow tractor',T40:'TMN-T40 tow tractor',T100:'TMN-T100 tow tractor',T250:'TMN-T250 airport tug',FP20:'TMN-FP20 forklift','FP20-Ex':'TMN-FP20-Ex forklift'},
+ ja:{compute:'サーバー搬送',appliance:'家電製造・洗濯機搬送',chemical:'化学品の防爆搬送',daily:'日用品の積み込み',food:'食品・飲料のライン搬送',airport:'空港貨物のけん引',energy:'バッテリーパック搬送',company:'企業情報',C20:'TMN-C20 無人平台車',C30:'TMN-C30 無人平台車',T60:'TMN-T60-CE 無人けん引車',T40:'TMN-T40 無人けん引車',T100:'TMN-T100 無人けん引車',T250:'TMN-T250 空港用けん引車',FP20:'TMN-FP20 無人フォークリフト','FP20-Ex':'TMN-FP20-Ex 防爆フォークリフト'}
+}
+const signs={
+ zh:{},
+ en:{'化工月台':'CHEMICALS','算力设备   /   IDC':'DATA CENTER','日化成品':'HOME CARE','家电':'APPLIANCES','饮品包装线':'BEVERAGES','A   接货':'A · IN','B   卸货':'B · OUT'},
+ ja:{'化工月台':'化学品搬入口','算力设备   /   IDC':'データセンター','日化成品':'日用品','家电':'家電','饮品包装线':'飲料包装ライン','A   接货':'A   入荷','B   卸货':'B   出荷'}
+}
+const alt={
+ zh:'铁木牛无人车在机场、新能源、家电、食品、算力、日化与化工场景协同作业',
+ en:'MyBull autonomous vehicles moving airport cargo, batteries, appliances, beverages, servers, household goods and chemicals.',
+ ja:'空港貨物、電池、家電、飲料、サーバー、日用品、化学品を搬送する MyBull の無人搬送車。'
+}
+window.MyBullHome={url:key=>prefix+routes[key],labels:labels[locale],profile:'wordpress',locale,signs:signs[locale],alt:alt[locale],posterSuffix:locale==='zh'?'':'-'+locale}
 })()
