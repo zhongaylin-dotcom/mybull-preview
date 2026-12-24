@@ -55,11 +55,11 @@ html[data-mb-intro] [data-hero-header] .mb-header-actions > a.mb-btn-primary {or
   page.setAttribute('data-mb-intro','')
 })()
 </script>
-<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);box-shadow:0 calc(-1 * var(--rim)) 0 #fff,var(--rim) calc(-1 * var(--rim)) 0 #acb9cc,var(--rim) 0 0 #a1b0c3,0 var(--rim) 0 #a3b0c3,0 calc(2 * var(--rim)) calc(2 * var(--rim)) #10243e44;pointer-events:none}
+<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);;pointer-events:none}
 .mb-v6-host .mb-v6-seo:lang(en){font-family:"Arial Narrow","Bahnschrift","Arial",sans-serif;letter-spacing:-.01em;font-weight:700;white-space:normal;text-wrap:balance}
 .mb-v6-host .mb-v6-seo:lang(ja){font-family:"Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;letter-spacing:0}
 .mb-v6-host .mb-v6-seo[data-wall=side]{white-space:normal;text-wrap:balance;line-height:1.08}
-.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;box-shadow:calc(-1 * var(--rim)) var(--post) 0 #798da3,0 var(--post) 0 #c2d0de,var(--rim) var(--post) 0 #94a8bc}
+.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;}
 .mb-v6-host mybull-hero[data-dark] .mb-v6-seo{color:#fff6df;text-shadow:0 0 .35em #ffc1818c,0 .06em .035em #020913;background:linear-gradient(#143155,#0a1c36)}
 .mb-v6-host .mb-v6-seo:not([data-wall]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .mb-v6-host .mb-v6-film{position:absolute;right:max(88px,5%);bottom:3.2%;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;color:white;line-height:1.3;font-size:13px;font-weight:500;border-radius:30px;border:1px solid #ffffff80;background:#142838b8;cursor:pointer}.mb-v6-host .mb-v6-film:hover{background:#e9580b}.mb-v6-host .mb-v6-film svg{width:16px;height:16px}@media(max-aspect-ratio:9/10){.mb-v6-host .mb-v6-film{right:74px;bottom:18px;padding:8px 12px;font-size:12px}}
@@ -110,6 +110,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="Main navigation" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/?inquiryType=project#inquiry">Consult a Project</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/contact/?inquiryType=partner#inquiry">Become a Partner</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/products/">Products</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="Products"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/products/">All 16 models &amp; comparison</a><a href="/mybull-preview/autonomous-tow-tractors/">Autonomous Towing Tractors</a><a href="/mybull-preview/autonomous-forklifts/">Autonomous Forklifts</a><a href="/mybull-preview/autonomous-flatbed-amrs/">Autonomous Flatbed AMRs</a><a href="/mybull-preview/oem-navigation-systems/">OEM Navigation Systems</a></div></div><div class="mb-nav-item">
@@ -124,12 +125,15 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="Search"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/#inquiry">Get a Quote</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/contact/?inquiryType=partner#inquiry">Become a Partner</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/?inquiryType=project#inquiry">Consult a Project</a></div>
     </div></header><main id="main">
     
     <section class="mb-v6-host" aria-label="MyBull industrial logistics applications">
       <mybull-hero role="region" aria-label="MyBull products and industry solutions"><h1 class="mb-v6-seo">Autonomous mobile robots link warehouses to production lines</h1></mybull-hero>
-      <button type="button" class="mb-v6-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> Watch Brand Film</button>
+      <div class="mb-hero-cinema-inner"><div class="mb-actions">
+        <a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/?inquiryType=project#inquiry">Consult a Project<svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button type="button" class="mb-btn mb-btn-ghost-dark mb-btn-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> Watch Brand Film</button>
+      </div></div>
     </section>
     <div class="mb-proof-strip"><div class="mb-container"><dl class="mb-metrics"><div class="mb-metric">
       <dt>Completed Projects Worldwide</dt><dd>1,000+</dd></div><div class="mb-metric">
@@ -240,7 +244,49 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" data-video-fullscreen aria-label="Full screen" aria-pressed="false"></button>
       </div></div>
         <figcaption aria-live="polite"><p data-scenario-caption>Real factory footage of a MyBull autonomous tow tractor aligning and coupling a trailer automatically without manual intervention.</p>
-          <a class="mb-link" href="/mybull-preview/technology/3d-slam-navigation-safety/">Navigation &amp; safety <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>Industry Applications</h2><a class="mb-link" href="/mybull-preview/solutions/">All industries <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/solutions/airport-cargo-towing/">
+          <a class="mb-link" href="/mybull-preview/technology/3d-slam-navigation-safety/">Navigation &amp; safety <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure>
+        <div class="mb-yt-showcase" id="youtube-showcase"><div class="mb-yt-head"><h2>Official YouTube Showcase</h2>
+      <div><a class="mb-link" href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">@mybullrobotics ↗</a><a class="mb-link" href="/mybull-preview/resources/#videos">View all 6 videos <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+      <div class="mb-yt-grid"><article class="mb-yt-card" data-yt-card data-yt-id="PP--tlzCNRk" data-yt-title="How 25-Ton Driverless Tugs Automate Airport Cargo 24/7">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="Play video: How 25-Ton Driverless Tugs Automate Airport Cargo 24/7">
+              <img src="/mybull-preview/media/yt-airport-25t-tug.webp?v=62" alt="How 25-Ton Driverless Tugs Automate Airport Cargo 24/7" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">Airport Cargo</span><time datetime="2026-12-16">2026-12-16</time></div>
+            <h3>How 25-Ton Driverless Tugs Automate Airport Cargo 24/7</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=PP--tlzCNRk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="kGP2GiOXaNk" data-yt-title="6T CE-Certified Autonomous Tow Tractor: 24/7 Factory Logistics">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="Play video: 6T CE-Certified Autonomous Tow Tractor: 24/7 Factory Logistics">
+              <img src="/mybull-preview/media/yt-ce-6t-tow-tractor.webp?v=62" alt="6T CE-Certified Autonomous Tow Tractor: 24/7 Factory Logistics" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">CE Certified</span><time datetime="2026-12-18">2026-12-18</time></div>
+            <h3>6T CE-Certified Autonomous Tow Tractor: 24/7 Factory Logistics</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=kGP2GiOXaNk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="2k0AyFZtJe8" data-yt-title="All-Weather AMR: Continuous Operation in Rain &amp; Snow Without Skid">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="Play video: All-Weather AMR: Continuous Operation in Rain &amp; Snow Without Skid">
+              <img src="/mybull-preview/media/yt-all-weather-rain-snow.webp?v=62" alt="All-Weather AMR: Continuous Operation in Rain &amp; Snow Without Skid" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">All-Weather</span><time datetime="2026-12-08">2026-12-08</time></div>
+            <h3>All-Weather AMR: Continuous Operation in Rain &amp; Snow Without Skid</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=2k0AyFZtJe8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </article></div></div></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>Industry Applications</h2><a class="mb-link" href="/mybull-preview/solutions/">All industries <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/solutions/airport-cargo-towing/">
           <img src="/mybull-preview/media/airport-cargo-handling-cargo-towing.webp?v=62" alt="Airport cargo handling route with an autonomous tractor towing freight from customs to a terminal" width="1080" height="720" loading="lazy" decoding="async">
           <div class="mb-case-overlay">
             <h3>Airport Cargo &amp; Ground Support</h3>
@@ -476,15 +522,30 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
           </details>
         </div>
         <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="Inquiry type" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="Submit Project Inquiry" aria-selected="true" tabindex="0">
+          <strong>Consult a Project</strong><span>Models, route review &amp; ROI</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="Apply as Partner" aria-selected="false" tabindex="-1">
+          <strong>Become a Partner</strong><span>Distributors, SIs &amp; OEMs</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>Partner Role</span>
+        <select name="partnerRole" disabled><option value="">Select a partner role</option><option value="distributor">Regional Distributor</option><option value="integrator">System Integrator &amp; EPC</option><option value="oem-partner">OEM Chassis &amp; Joint-Bid</option></select>
+      </label>
       <label class="mb-field"><span>Full name *</span><input type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>Work email *</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>Company *</span><input type="text" name="company" placeholder="Organization" autocomplete="organization" maxlength="180" required></label>
       <label class="mb-field"><span>Country / region *</span><input type="text" name="country" placeholder="Deployment location" autocomplete="country-name" maxlength="180" required></label>
       
-      <label class="mb-field mb-wide"><span>Project details</span><textarea rows="2" name="notes" maxlength="4000" placeholder="Payload, distance per trip, shifts and site conditions"></textarea></label>
+      <label class="mb-field mb-wide"><span>Project details</span><textarea rows="2" name="notes" maxlength="4000" placeholder="Payload, distance per trip, shifts and site conditions"
+        data-partner-label="Partnership details" data-partner-placeholder="Regions served, industries and proposed collaboration"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">Request Quote <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>Submit Project Inquiry</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">By submitting, you agree to our <a class="mb-inline-link" href="/mybull-preview/privacy-policy/">Privacy Policy</a>.</p>
       <p class="mb-note">Local preview only. Submissions are saved on this computer.</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -499,6 +560,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>Tokyo</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>Wuhan, Hubei</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 Hubei MyBull Robot Technology Co., Ltd.
       <a href="/mybull-preview/privacy-policy/">Privacy Policy</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie Settings</button>
@@ -548,7 +610,8 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">Accept</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="Quick actions">
-      <a class="mb-float-btn mb-float-btn--primary" href="#inquiry" aria-label="Get a quote" title="Get a quote"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>Quote</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/contact/?inquiryType=project#inquiry" aria-label="Consult a Project" title="Consult a Project"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>Project</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/contact/?inquiryType=partner#inquiry" aria-label="Become a Partner" title="Become a Partner"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>Partner</span></a>
       <a class="mb-float-btn" href="mailto:info@mybull.us" aria-label="Email MyBull" title="info@mybull.us"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>Email</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="Back to top" title="Back to top"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>Top</span></button>
     </aside></body></html>

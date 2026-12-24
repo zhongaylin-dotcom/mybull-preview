@@ -23,6 +23,7 @@
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="ナビゲーションを開閉" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="メインナビゲーション" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry">導入を相談</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry">パートナー募集</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/ja/products/">製品情報</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="製品情報"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/ja/products/">全16機種の一覧・比較</a><a href="/mybull-preview/ja/autonomous-tow-tractors/">自律走行牽引車（無人牽引車 / AGV・AMR）</a><a href="/mybull-preview/ja/autonomous-forklifts/">自律走行フォークリフト（無人フォークリフト）</a><a href="/mybull-preview/ja/autonomous-flatbed-amrs/">自律走行平ボディ搬送車（フラットベッドAMR）</a><a href="/mybull-preview/ja/oem-navigation-systems/">OEM向け測位システム</a></div></div><div class="mb-nav-item">
@@ -37,7 +38,7 @@
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="サイト内検索"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/#inquiry">見積もり依頼</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry">パートナー募集</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry">導入を相談</a></div>
     </div></header><main id="main">
     <div class="mb-breadcrumbs-bar"><nav aria-label="パンくずリスト" class="mb-container mb-breadcrumbs"><a href="/mybull-preview/ja/">ホーム</a><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">MyBull Roboticsへのお問い合わせ｜見積もり・現地調査</span></nav></div>
     <section class="mb-section mb-page-hero mb-detail"><div class="mb-container"><div class="mb-split"><div><span class="mb-eyebrow">技術相談・見積もり</span><h1>MyBull Roboticsへのお問い合わせ｜見積もり・現地調査</h1>
@@ -47,7 +48,21 @@
       <p class="mb-lead">積荷の質量、屋内外の搬送経路、稼働開始の希望時期をお知らせください。MyBullの技術担当が機種を選定し、必要な搬送間隔を検討します。</p>
       <div class="mb-contact-lines"><a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="/mybull-preview/ja/contact/#offices">東京オフィス</a></div></div>
       <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/ja/contact/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="お問い合わせ種別" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="導入相談を送信" aria-selected="true" tabindex="0">
+          <strong>導入を相談</strong><span>機種選定・ルート評価・見積</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="パートナー応募を送信" aria-selected="false" tabindex="-1">
+          <strong>パートナー募集</strong><span>代理店・SIer・OEM連携</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/ja/contact/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>パートナー種別</span>
+        <select name="partnerRole" disabled><option value="">パートナー種別を選択</option><option value="distributor">地域販売代理店</option><option value="integrator">システムインテグレータ・EPC</option><option value="oem-partner">OEM車体・共同応札パートナー</option></select>
+      </label>
       <label class="mb-field"><span>お名前 *</span><input type="text" name="name" placeholder="山田 太郎" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>勤務先メールアドレス *</span><input type="email" name="email" placeholder="name@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>会社名 *</span><input type="text" name="company" placeholder="会社名・工場名" autocomplete="organization" maxlength="180" required></label>
@@ -56,9 +71,10 @@
       <label class="mb-field"><span>ご検討中の機種</span><select name="model"><option value="">技術担当に選定を依頼</option><option value="TMN-T20">TMN-T20</option><option value="TMN-T40">TMN-T40</option><option value="TMN-T60-CE">TMN-T60-CE</option><option value="TMN-T100">TMN-T100</option><option value="TMN-T250">TMN-T250</option><option value="TMN-T400">TMN-T400</option><option value="TMN-FP15">TMN-FP15</option><option value="TMN-FP20">TMN-FP20</option><option value="TMN-FP35">TMN-FP35</option><option value="TMN-FP20-Ex">TMN-FP20-Ex</option><option value="TMN-C20">TMN-C20</option><option value="TMN-C30">TMN-C30</option><option value="TMN-C100">TMN-C100</option><option value="TMN-C200">TMN-C200</option><option value="TMN-PNS-A02 pro">TMN-PNS-A02 pro</option><option value="TMN-PNS-CG01">TMN-PNS-CG01</option></select></label>
       <label class="mb-field"><span>作業環境</span><select name="environment"><option value="屋内・屋外を連続走行">屋内・屋外を連続走行</option><option value="屋内のみ（工場・倉庫）">屋内のみ（工場・倉庫）</option><option value="屋外のみ（構内）">屋外のみ（構内）</option><option value="防爆対応が必要な危険場所">防爆対応が必要な危険場所</option></select></label>
       <label class="mb-field"><span>導入予定時期</span><select name="timeline"><option value="情報収集中">情報収集中</option><option value="3か月以内">3か月以内</option><option value="3～6か月">3～6か月</option><option value="6～12か月">6～12か月</option><option value="1年以上先">1年以上先</option></select></label>
-      <label class="mb-field mb-wide"><span>ご相談内容</span><textarea rows="4" name="notes" maxlength="4000" placeholder="1回の搬送質量、パレット・台車寸法、片道距離、勾配、シフト条件などをご記入ください。"></textarea></label>
+      <label class="mb-field mb-wide"><span>ご相談内容</span><textarea rows="4" name="notes" maxlength="4000" placeholder="1回の搬送質量、パレット・台車寸法、片道距離、勾配、シフト条件などをご記入ください。"
+        data-partner-label="ご希望の連携内容" data-partner-placeholder="対応地域、対象業種、ご希望の連携内容をご記入ください"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">空欄のままにしてください<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">相談内容を送信 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>導入相談を送信</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">送信すると、当社の<a class="mb-inline-link" href="/mybull-preview/ja/privacy-policy/">プライバシーポリシー</a>に同意したものとみなされます。</p>
       <p class="mb-note">ローカルプレビュー中です。入力内容はこの端末に保存されます。</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -137,6 +153,7 @@
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>東京オフィス（Tokyo）</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>湖北省武漢市</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 Hubei MyBull Robot Technology Co., Ltd.
       <a href="/mybull-preview/ja/privacy-policy/">プライバシーポリシー</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie設定</button>
@@ -186,7 +203,8 @@
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">すべて許可</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="クイックメニュー">
-      <a class="mb-float-btn mb-float-btn--primary" href="/mybull-preview/ja/contact/#inquiry" aria-label="見積依頼" title="見積依頼"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>見積</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry" aria-label="導入を相談" title="導入を相談"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>導入相談</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry" aria-label="パートナー募集" title="パートナー募集"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>パートナー</span></a>
       <a class="mb-float-btn" href="mailto:marketing@mybull.com" aria-label="メール相談" title="marketing@mybull.com"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>メール</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="先頭へ" title="先頭へ"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>上へ</span></button>
     </aside></body></html>

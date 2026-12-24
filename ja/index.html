@@ -55,11 +55,11 @@ html[data-mb-intro] [data-hero-header] .mb-header-actions > a.mb-btn-primary {or
   page.setAttribute('data-mb-intro','')
 })()
 </script>
-<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);box-shadow:0 calc(-1 * var(--rim)) 0 #fff,var(--rim) calc(-1 * var(--rim)) 0 #acb9cc,var(--rim) 0 0 #a1b0c3,0 var(--rim) 0 #a3b0c3,0 calc(2 * var(--rim)) calc(2 * var(--rim)) #10243e44;pointer-events:none}
+<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);;pointer-events:none}
 .mb-v6-host .mb-v6-seo:lang(en){font-family:"Arial Narrow","Bahnschrift","Arial",sans-serif;letter-spacing:-.01em;font-weight:700;white-space:normal;text-wrap:balance}
 .mb-v6-host .mb-v6-seo:lang(ja){font-family:"Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;letter-spacing:0}
 .mb-v6-host .mb-v6-seo[data-wall=side]{white-space:normal;text-wrap:balance;line-height:1.08}
-.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;box-shadow:calc(-1 * var(--rim)) var(--post) 0 #798da3,0 var(--post) 0 #c2d0de,var(--rim) var(--post) 0 #94a8bc}
+.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;}
 .mb-v6-host mybull-hero[data-dark] .mb-v6-seo{color:#fff6df;text-shadow:0 0 .35em #ffc1818c,0 .06em .035em #020913;background:linear-gradient(#143155,#0a1c36)}
 .mb-v6-host .mb-v6-seo:not([data-wall]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .mb-v6-host .mb-v6-film{position:absolute;right:max(88px,5%);bottom:3.2%;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;color:white;line-height:1.3;font-size:13px;font-weight:500;border-radius:30px;border:1px solid #ffffff80;background:#142838b8;cursor:pointer}.mb-v6-host .mb-v6-film:hover{background:#e9580b}.mb-v6-host .mb-v6-film svg{width:16px;height:16px}@media(max-aspect-ratio:9/10){.mb-v6-host .mb-v6-film{right:74px;bottom:18px;padding:8px 12px;font-size:12px}}
@@ -110,6 +110,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="ナビゲーションを開閉" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="メインナビゲーション" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry">導入を相談</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry">パートナー募集</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/ja/products/">製品情報</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="製品情報"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/ja/products/">全16機種の一覧・比較</a><a href="/mybull-preview/ja/autonomous-tow-tractors/">自律走行牽引車（無人牽引車 / AGV・AMR）</a><a href="/mybull-preview/ja/autonomous-forklifts/">自律走行フォークリフト（無人フォークリフト）</a><a href="/mybull-preview/ja/autonomous-flatbed-amrs/">自律走行平ボディ搬送車（フラットベッドAMR）</a><a href="/mybull-preview/ja/oem-navigation-systems/">OEM向け測位システム</a></div></div><div class="mb-nav-item">
@@ -124,12 +125,15 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="サイト内検索"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/#inquiry">見積もり依頼</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="言語"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry">パートナー募集</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry">導入を相談</a></div>
     </div></header><main id="main">
     
     <section class="mb-v6-host" aria-label="MyBull の産業物流への活用事例">
       <mybull-hero role="region" aria-label="MyBull の製品と業種別ソリューション"><h1 class="mb-v6-seo">自律移動ロボットが倉庫と生産ラインをつなぐ</h1></mybull-hero>
-      <button type="button" class="mb-v6-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> ブランド動画を見る</button>
+      <div class="mb-hero-cinema-inner"><div class="mb-actions">
+        <a class="mb-btn mb-btn-primary" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry">導入を相談<svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button type="button" class="mb-btn mb-btn-ghost-dark mb-btn-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> ブランド動画を見る</button>
+      </div></div>
     </section>
     <div class="mb-proof-strip"><div class="mb-container"><dl class="mb-metrics"><div class="mb-metric">
       <dt>世界累計の導入案件数</dt><dd>1,000+</dd></div><div class="mb-metric">
@@ -240,7 +244,49 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" data-video-fullscreen aria-label="全画面表示" aria-pressed="false"></button>
       </div></div>
         <figcaption aria-live="polite"><p data-scenario-caption>人手を介さず二次測位でトレーラーへ精密に位置合わせし自動連結を行う実機映像。</p>
-          <a class="mb-link" href="/mybull-preview/ja/technology/3d-slam-navigation-safety/">技術の詳細を見る <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>業種別の導入事例</h2><a class="mb-link" href="/mybull-preview/ja/solutions/">業種一覧を見る <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/ja/solutions/airport-cargo-towing/">
+          <a class="mb-link" href="/mybull-preview/ja/technology/3d-slam-navigation-safety/">技術の詳細を見る <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure>
+        <div class="mb-yt-showcase" id="youtube-showcase"><div class="mb-yt-head"><h2>公式 YouTube チャンネル動画</h2>
+      <div><a class="mb-link" href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">@mybullrobotics ↗</a><a class="mb-link" href="/mybull-preview/ja/resources/#videos">全6本の動画を見る <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+      <div class="mb-yt-grid"><article class="mb-yt-card" data-yt-card data-yt-id="PP--tlzCNRk" data-yt-title="25t自律走行牽引車による24時間空港貨物搬送">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="動画を再生：25t自律走行牽引車による24時間空港貨物搬送">
+              <img src="/mybull-preview/media/yt-airport-25t-tug.webp?v=62" alt="25t自律走行牽引車による24時間空港貨物搬送" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">空港貨物</span><time datetime="2026-12-16">2026-12-16</time></div>
+            <h3>25t自律走行牽引車による24時間空港貨物搬送</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=PP--tlzCNRk" target="_blank" rel="noopener noreferrer">YouTube で見る ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="kGP2GiOXaNk" data-yt-title="CE適合6t自律走行牽引車による24時間構内搬送">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="動画を再生：CE適合6t自律走行牽引車による24時間構内搬送">
+              <img src="/mybull-preview/media/yt-ce-6t-tow-tractor.webp?v=62" alt="CE適合6t自律走行牽引車による24時間構内搬送" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">CE適合</span><time datetime="2026-12-18">2026-12-18</time></div>
+            <h3>CE適合6t自律走行牽引車による24時間構内搬送</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=kGP2GiOXaNk" target="_blank" rel="noopener noreferrer">YouTube で見る ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="2k0AyFZtJe8" data-yt-title="雨雪環境でもスリップせず連続稼働する全天候AMR">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="動画を再生：雨雪環境でもスリップせず連続稼働する全天候AMR">
+              <img src="/mybull-preview/media/yt-all-weather-rain-snow.webp?v=62" alt="雨雪環境でもスリップせず連続稼働する全天候AMR" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">全天候対応</span><time datetime="2026-12-08">2026-12-08</time></div>
+            <h3>雨雪環境でもスリップせず連続稼働する全天候AMR</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=2k0AyFZtJe8" target="_blank" rel="noopener noreferrer">YouTube で見る ↗</a>
+          </div>
+        </article></div></div></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>業種別の導入事例</h2><a class="mb-link" href="/mybull-preview/ja/solutions/">業種一覧を見る <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/ja/solutions/airport-cargo-towing/">
           <img src="/mybull-preview/media/airport-cargo-handling-cargo-towing.webp?v=62" alt="税関検査場から貨物ターミナルへ貨物台車を牽引する空港の自律走行牽引車" width="1080" height="720" loading="lazy" decoding="async">
           <div class="mb-case-overlay">
             <h3>空港貨物・地上支援</h3>
@@ -476,15 +522,30 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
           </details>
         </div>
         <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/ja/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="お問い合わせ種別" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="導入相談を送信" aria-selected="true" tabindex="0">
+          <strong>導入を相談</strong><span>機種選定・ルート評価・見積</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="パートナー応募を送信" aria-selected="false" tabindex="-1">
+          <strong>パートナー募集</strong><span>代理店・SIer・OEM連携</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/ja/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>パートナー種別</span>
+        <select name="partnerRole" disabled><option value="">パートナー種別を選択</option><option value="distributor">地域販売代理店</option><option value="integrator">システムインテグレータ・EPC</option><option value="oem-partner">OEM車体・共同応札パートナー</option></select>
+      </label>
       <label class="mb-field"><span>お名前 *</span><input type="text" name="name" placeholder="山田 太郎" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>勤務先メールアドレス *</span><input type="email" name="email" placeholder="name@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>会社名 *</span><input type="text" name="company" placeholder="会社名・工場名" autocomplete="organization" maxlength="180" required></label>
       <label class="mb-field"><span>国・地域 *</span><input type="text" name="country" placeholder="例：日本、ドイツ、米国" autocomplete="country-name" maxlength="180" required></label>
       
-      <label class="mb-field mb-wide"><span>ご相談内容</span><textarea rows="2" name="notes" maxlength="4000" placeholder="1回の搬送質量、パレット・台車寸法、片道距離、勾配、シフト条件などをご記入ください。"></textarea></label>
+      <label class="mb-field mb-wide"><span>ご相談内容</span><textarea rows="2" name="notes" maxlength="4000" placeholder="1回の搬送質量、パレット・台車寸法、片道距離、勾配、シフト条件などをご記入ください。"
+        data-partner-label="ご希望の連携内容" data-partner-placeholder="対応地域、対象業種、ご希望の連携内容をご記入ください"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">空欄のままにしてください<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">相談内容を送信 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>導入相談を送信</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">送信すると、当社の<a class="mb-inline-link" href="/mybull-preview/ja/privacy-policy/">プライバシーポリシー</a>に同意したものとみなされます。</p>
       <p class="mb-note">ローカルプレビュー中です。入力内容はこの端末に保存されます。</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -499,6 +560,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>東京オフィス（Tokyo）</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>湖北省武漢市</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 Hubei MyBull Robot Technology Co., Ltd.
       <a href="/mybull-preview/ja/privacy-policy/">プライバシーポリシー</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie設定</button>
@@ -548,7 +610,8 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">すべて許可</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="クイックメニュー">
-      <a class="mb-float-btn mb-float-btn--primary" href="#inquiry" aria-label="見積依頼" title="見積依頼"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>見積</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/ja/contact/?inquiryType=project#inquiry" aria-label="導入を相談" title="導入を相談"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>導入相談</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/ja/contact/?inquiryType=partner#inquiry" aria-label="パートナー募集" title="パートナー募集"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>パートナー</span></a>
       <a class="mb-float-btn" href="mailto:marketing@mybull.com" aria-label="メール相談" title="marketing@mybull.com"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>メール</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="先頭へ" title="先頭へ"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>上へ</span></button>
     </aside></body></html>

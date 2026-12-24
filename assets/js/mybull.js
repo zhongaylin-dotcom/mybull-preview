@@ -173,10 +173,12 @@
     banner.hidden = choice === 'essential' || choice === 'accepted';
     // Leave both controls usable before a visitor makes a cookie choice.
     const tray = one('[data-compare-tray]');
-    if (tray && window.ResizeObserver) {
+    const heroActions = one('.mb-v6-host .mb-hero-cinema-inner');
+    if ((tray || heroActions) && window.ResizeObserver) {
       new ResizeObserver(() => {
         const offset = banner.hidden ? 0 : banner.offsetHeight + 12;
-        tray.style.setProperty('--mb-cookie-offset', offset + 'px');
+        tray?.style.setProperty('--mb-cookie-offset', offset + 'px');
+        heroActions?.style.setProperty('--mb-cookie-offset', offset + 'px');
       }).observe(banner);
     }
     reopen?.addEventListener('click', () => {
@@ -197,7 +199,7 @@
   function quickActions() {
     const top = one('[data-back-to-top]');
     if (!top) return;
-    const sync = () => { top.hidden = window.scrollY < 520; };
+    const sync = () => { top.hidden = window.scrollY <= 520; };
     window.addEventListener('scroll', sync, {passive:true});
     sync();
     top.addEventListener('click', () => {
@@ -623,6 +625,57 @@
     };
   }
 
+  function liteYouTube() {
+    const buttons = all('[data-yt-play]');
+    if (!buttons.length) return;
+    const origin = 'https://www.youtube-nocookie.com';
+    const warmup = new AbortController();
+    const preconnect = () => {
+      warmup.abort();
+      if (one(`link[rel="preconnect"][href="${origin}"]`)) return;
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = origin;
+      document.head.append(link);
+    };
+
+    // Keep the original button (including its image and listeners) for instant replay.
+    let restore;
+    const local = all('video');
+    const stopOthers = current => {
+      restore?.();
+      restore = null;
+      local.forEach(video => {
+        if (video !== current) video.pause();
+      });
+    };
+    local.forEach(video => video.addEventListener('play', () => {
+      if (!video.paused) stopOthers(video);
+    }));
+    buttons.forEach(button => {
+      button.addEventListener('pointerenter', preconnect, {signal:warmup.signal});
+      button.addEventListener('focusin', preconnect, {signal:warmup.signal});
+      button.addEventListener('click', () => {
+        const card = button.closest('[data-yt-card]');
+        const stage = button.closest('[data-yt-stage]');
+        const {ytId:id, ytTitle:title} = card.dataset;
+        if (!/^[\w-]{11}$/.test(id)) return;
+        stopOthers();
+        const frame = document.createElement('iframe');
+        frame.className = 'mb-yt-iframe';
+        frame.src = `${origin}/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        frame.title = title;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allowFullscreen = true;
+        stage.replaceChildren(frame);
+        restore = () => stage.replaceChildren(button);
+        frame.focus({preventScroll:true});
+        conversion('mybull_youtube_play',{videoId:id,title});
+      });
+    });
+  }
+
   function galleries() {
     const scenes = all('[data-scenario-btn]');
     const video = one('[data-scenario-video]');
@@ -855,6 +908,7 @@
     try {
       if (Array.isArray(window.dataLayer)) window.dataLayer.push({event,lang,...details});
       else if (typeof window.gtag === 'function') window.gtag('event',event,{lang,...details});
+      else if (window.dataLayer == null) window.dataLayer = [{event,lang,...details}];
     } catch { /* Analytics is optional. */ }
   }
 
@@ -958,6 +1012,64 @@
     };
   }
 
+  function inquiryTracks(form) {
+    const tabs = all('[data-inquiry-track]',form);
+    if (!tabs.length) return;
+    const input = one('[data-inquiry-track-input]',form);
+    const panel = one('[role="tabpanel"]',form);
+    const label = one('[data-inquiry-submit]',form);
+    const partnerFields = all('[data-partner-only]',form);
+    const role = form.elements.namedItem('partnerRole');
+    const notes = form.elements.namedItem('notes');
+    const notesLabel = notes?.labels[0]?.querySelector('span');
+    const projectNotes = notesLabel?.textContent;
+    const projectPlaceholder = notes?.placeholder;
+    const type = params.get('inquiryType');
+    if (role && partnerRequest(type)) role.value = type;
+    const initial = type === 'partner' || role?.value ? 'partner' : 'project';
+    let suggestion = '';
+    function suggestNotes() {
+      // Replace only an untouched preset. Keep hand-written notes and ROI summaries.
+      if (!notes || (notes.value && notes.value !== suggestion)) return;
+      const message = input.value === 'partner' && partnerRequest(role?.value);
+      suggestion = message ? message + '\n' : '';
+      notes.value = suggestion;
+    }
+    function show(tab) {
+      select(tabs,tab);
+      input.value = tab.dataset.inquiryTrack;
+      panel?.setAttribute('aria-labelledby',tab.id);
+      partnerFields.forEach(field => {
+        field.hidden = input.value !== 'partner';
+        all('input,select,textarea',field).forEach(control => { control.disabled = field.hidden; });
+      });
+      if (label) label.textContent = tab.dataset.submitLabel;
+      if (notesLabel && notes.dataset.partnerLabel) {
+        const partner = input.value === 'partner';
+        notesLabel.textContent = partner ? notes.dataset.partnerLabel : projectNotes;
+        notes.placeholder = partner ? notes.dataset.partnerPlaceholder : projectPlaceholder;
+      }
+      suggestNotes();
+    }
+    const find = track => tabs.find(tab => tab.dataset.inquiryTrack === track);
+    bindChoices(tabs,show);
+    role?.addEventListener('change',suggestNotes);
+    show(find(initial));
+    all('[data-open-inquiry-track]').forEach(link => link.addEventListener('click', event => {
+      const tab = find(link.dataset.openInquiryTrack);
+      if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (form.classList.contains('is-submitted')) {
+        form.classList.remove('is-submitted');
+        one('[type="submit"]',form).disabled = false;
+        one('[data-rfq-status]',form).hidden = true;
+      }
+      show(tab);
+      tab.focus({preventScroll:true});
+      form.scrollIntoView({behavior:motion.matches ? 'instant' : 'smooth',block:'start'});
+    }));
+  }
+
   function inquiry(form) {
     const status = one('[data-rfq-status]',form) || one('[data-rfq-status]');
     const send = one('[type="submit"]',form);
@@ -970,12 +1082,13 @@
         field.add(new Option(value, value));
       field.value = value;
     }
-    if (params.get('request') === 'catalog' && form.elements.notes) {
+    inquiryTracks(form);
+    if (params.get('request') === 'catalog' && form.elements.notes && !params.has('inquiryType')) {
       form.elements.notes.value = extra.catalogRequest || 'Please send the current MyBull equipment catalog.';
-      if (send) send.textContent = ui.topbar?.catalog || 'Request Catalog';
+      if (send) (one('[data-inquiry-submit]',send) || send).textContent = ui.topbar?.catalog || 'Request Catalog';
     }
     const notes = form.elements.namedItem('notes');
-    if (notes && !notes.value && /\/contact\/?$/.test(location.pathname)) {
+    if (!one('[data-inquiry-tabs]',form) && notes && !notes.value && /\/contact\/?$/.test(location.pathname)) {
       const prefix = partnerRequest(params.get('inquiryType'));
       if (prefix) notes.value = prefix + '\n';
     }
@@ -1251,6 +1364,7 @@
     all('[data-tab-group]').forEach(tabs);
     insightFilters();
     galleries();
+    liteYouTube();
     products();
     datasheetGate();
     all('[data-roi-calc]').forEach(calculator);

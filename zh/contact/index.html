@@ -23,6 +23,7 @@
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="切换导航菜单" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="主导航" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry">咨询项目</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry">成为合作伙伴</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/zh/products/">产品中心</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="产品中心"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/zh/products/">全部 16 款机型与对比</a><a href="/mybull-preview/zh/autonomous-tow-tractors/">无人牵引车</a><a href="/mybull-preview/zh/autonomous-forklifts/">平衡重无人叉车</a><a href="/mybull-preview/zh/autonomous-flatbed-amrs/">无人平板车</a><a href="/mybull-preview/zh/oem-navigation-systems/">OEM 导航系统</a></div></div><div class="mb-nav-item">
@@ -37,7 +38,7 @@
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="站内搜索"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/#inquiry">获取方案报价</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/contact/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry">成为合作伙伴</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry">咨询项目</a></div>
     </div></header><main id="main">
     <div class="mb-breadcrumbs-bar"><nav aria-label="面包屑导航" class="mb-container mb-breadcrumbs"><a href="/mybull-preview/zh/">首页</a><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">联系铁木牛机器人，申请报价与现场评估</span></nav></div>
     <section class="mb-section mb-page-hero mb-detail"><div class="mb-container"><div class="mb-split"><div><span class="mb-eyebrow">工程咨询与报价</span><h1>联系铁木牛机器人，申请报价与现场评估</h1>
@@ -47,7 +48,21 @@
       <p class="mb-lead">告诉我们您的搬运载重、室内外路线与计划投产时间，铁木牛应用工程师将提供车型匹配与车队节拍评估。</p>
       <div class="mb-contact-lines"><a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
       <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/zh/contact/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="咨询类型" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="提交项目咨询" aria-selected="true" tabindex="0">
+          <strong>咨询项目</strong><span>车型选型、路线评估与报价</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="提交合作申请" aria-selected="false" tabindex="-1">
+          <strong>成为合作伙伴</strong><span>区域代理、系统集成与 OEM</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/zh/contact/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>合作伙伴类型</span>
+        <select name="partnerRole" disabled><option value="">请选择合作伙伴类型</option><option value="distributor">区域代理商</option><option value="integrator">系统集成总包商</option><option value="oem-partner">OEM 车厂与联合投标伙伴</option></select>
+      </label>
       <label class="mb-field"><span>姓名 *</span><input type="text" name="name" placeholder="您的称呼" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>企业邮箱 *</span><input type="email" name="email" placeholder="name@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>公司名称 *</span><input type="text" name="company" placeholder="所属企业或工厂名称" autocomplete="organization" maxlength="180" required></label>
@@ -56,9 +71,10 @@
       <label class="mb-field"><span>意向机型</span><select name="model"><option value="">请工程师协助选型</option><option value="TMN-T20">TMN-T20</option><option value="TMN-T40">TMN-T40</option><option value="TMN-T60-CE">TMN-T60-CE</option><option value="TMN-T100">TMN-T100</option><option value="TMN-T250">TMN-T250</option><option value="TMN-T400">TMN-T400</option><option value="TMN-FP15">TMN-FP15</option><option value="TMN-FP20">TMN-FP20</option><option value="TMN-FP35">TMN-FP35</option><option value="TMN-FP20-Ex">TMN-FP20-Ex</option><option value="TMN-C20">TMN-C20</option><option value="TMN-C30">TMN-C30</option><option value="TMN-C100">TMN-C100</option><option value="TMN-C200">TMN-C200</option><option value="TMN-PNS-A02 pro">TMN-PNS-A02 pro</option><option value="TMN-PNS-CG01">TMN-PNS-CG01</option></select></label>
       <label class="mb-field"><span>作业环境</span><select name="environment"><option value="室内外一体化">室内外一体化</option><option value="纯室内车间/仓库">纯室内车间/仓库</option><option value="纯室外园区">纯室外园区</option><option value="防爆/危化区域">防爆/危化区域</option></select></label>
       <label class="mb-field"><span>预计项目周期</span><select name="timeline"><option value="前期调研了解">前期调研了解</option><option value="3 个月内">3 个月内</option><option value="3–6 个月">3–6 个月</option><option value="6–12 个月">6–12 个月</option><option value="1 年以上">1 年以上</option></select></label>
-      <label class="mb-field mb-wide"><span>项目详情补充</span><textarea rows="4" name="notes" maxlength="4000" placeholder="请简述单次载重、托盘/料车尺寸、单程距离、坡度与班次要求"></textarea></label>
+      <label class="mb-field mb-wide"><span>项目详情补充</span><textarea rows="4" name="notes" maxlength="4000" placeholder="请简述单次载重、托盘/料车尺寸、单程距离、坡度与班次要求"
+        data-partner-label="合作需求" data-partner-placeholder="请介绍您的业务区域、服务行业和合作意向"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">请留空<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">提交项目咨询 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>提交项目咨询</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">提交即表示您同意我们的《<a class="mb-inline-link" href="/mybull-preview/zh/privacy-policy/">隐私政策</a>》。</p>
       <p class="mb-note">当前为本地预览模式，表单记录将保存至本机。</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -137,6 +153,7 @@
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>东京</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>湖北武汉</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 湖北铁木牛智能机器人有限公司
       <a href="/mybull-preview/zh/privacy-policy/">隐私政策</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie 设置</button>
@@ -186,7 +203,8 @@
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">同意全部</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="快捷入口">
-      <a class="mb-float-btn mb-float-btn--primary" href="/mybull-preview/zh/contact/#inquiry" aria-label="获取报价" title="获取报价"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>询价</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry" aria-label="咨询项目" title="咨询项目"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>咨询项目</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry" aria-label="成为合作伙伴" title="成为合作伙伴"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>成为伙伴</span></a>
       <a class="mb-float-btn" href="mailto:marketing@mybull.com" aria-label="发送邮件" title="marketing@mybull.com"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>邮件</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>顶部</span></button>
     </aside></body></html>

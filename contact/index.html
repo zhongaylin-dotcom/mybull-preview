@@ -23,6 +23,7 @@
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="Main navigation" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/contact/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/?inquiryType=project#inquiry">Consult a Project</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/contact/?inquiryType=partner#inquiry">Become a Partner</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/products/">Products</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="Products"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/products/">All 16 models &amp; comparison</a><a href="/mybull-preview/autonomous-tow-tractors/">Autonomous Towing Tractors</a><a href="/mybull-preview/autonomous-forklifts/">Autonomous Forklifts</a><a href="/mybull-preview/autonomous-flatbed-amrs/">Autonomous Flatbed AMRs</a><a href="/mybull-preview/oem-navigation-systems/">OEM Navigation Systems</a></div></div><div class="mb-nav-item">
@@ -37,7 +38,7 @@
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="Search"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/contact/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/#inquiry">Get a Quote</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="Language"><a href="/mybull-preview/contact/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/mybull-preview/zh/contact/" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="/mybull-preview/ja/contact/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/contact/?inquiryType=partner#inquiry">Become a Partner</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/contact/?inquiryType=project#inquiry">Consult a Project</a></div>
     </div></header><main id="main">
     <div class="mb-breadcrumbs-bar"><nav aria-label="Breadcrumb" class="mb-container mb-breadcrumbs"><a href="/mybull-preview/">Home</a><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Contact MyBull Robotics for a Quote and Site Assessment</span></nav></div>
     <section class="mb-section mb-page-hero mb-detail"><div class="mb-container"><div class="mb-split"><div><span class="mb-eyebrow">Engineering consultation</span><h1>Contact MyBull Robotics for a Quote and Site Assessment</h1>
@@ -47,7 +48,21 @@
       <p class="mb-lead">Tell us what you move, the route and your target start date. Our team can review vehicle fit, fleet size and integration requirements.</p>
       <div class="mb-contact-lines"><a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div></div>
       <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/contact/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="Inquiry type" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="Submit Project Inquiry" aria-selected="true" tabindex="0">
+          <strong>Consult a Project</strong><span>Models, route review &amp; ROI</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="Apply as Partner" aria-selected="false" tabindex="-1">
+          <strong>Become a Partner</strong><span>Distributors, SIs &amp; OEMs</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/contact/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>Partner Role</span>
+        <select name="partnerRole" disabled><option value="">Select a partner role</option><option value="distributor">Regional Distributor</option><option value="integrator">System Integrator &amp; EPC</option><option value="oem-partner">OEM Chassis &amp; Joint-Bid</option></select>
+      </label>
       <label class="mb-field"><span>Full name *</span><input type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>Work email *</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>Company *</span><input type="text" name="company" placeholder="Organization" autocomplete="organization" maxlength="180" required></label>
@@ -56,9 +71,10 @@
       <label class="mb-field"><span>Model of interest</span><select name="model"><option value="">Help me choose</option><option value="TMN-T20">TMN-T20</option><option value="TMN-T40">TMN-T40</option><option value="TMN-T60-CE">TMN-T60-CE</option><option value="TMN-T100">TMN-T100</option><option value="TMN-T250">TMN-T250</option><option value="TMN-T400">TMN-T400</option><option value="TMN-FP15">TMN-FP15</option><option value="TMN-FP20">TMN-FP20</option><option value="TMN-FP35">TMN-FP35</option><option value="TMN-FP20-Ex">TMN-FP20-Ex</option><option value="TMN-C20">TMN-C20</option><option value="TMN-C30">TMN-C30</option><option value="TMN-C100">TMN-C100</option><option value="TMN-C200">TMN-C200</option><option value="TMN-PNS-A02 pro">TMN-PNS-A02 pro</option><option value="TMN-PNS-CG01">TMN-PNS-CG01</option></select></label>
       <label class="mb-field"><span>Environment</span><select name="environment"><option value="Indoor &amp; outdoor">Indoor &amp; outdoor</option><option value="Indoor">Indoor</option><option value="Outdoor">Outdoor</option><option value="Hazardous area">Hazardous area</option></select></label>
       <label class="mb-field"><span>Project timeline</span><select name="timeline"><option value="Exploring options">Exploring options</option><option value="Within 3 months">Within 3 months</option><option value="3–6 months">3–6 months</option><option value="6–12 months">6–12 months</option><option value="Over a year">Over a year</option></select></label>
-      <label class="mb-field mb-wide"><span>Project details</span><textarea rows="4" name="notes" maxlength="4000" placeholder="Payload, distance per trip, shifts and site conditions"></textarea></label>
+      <label class="mb-field mb-wide"><span>Project details</span><textarea rows="4" name="notes" maxlength="4000" placeholder="Payload, distance per trip, shifts and site conditions"
+        data-partner-label="Partnership details" data-partner-placeholder="Regions served, industries and proposed collaboration"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">Request Quote <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>Submit Project Inquiry</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">By submitting, you agree to our <a class="mb-inline-link" href="/mybull-preview/privacy-policy/">Privacy Policy</a>.</p>
       <p class="mb-note">Local preview only. Submissions are saved on this computer.</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -137,6 +153,7 @@
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>Tokyo</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>Wuhan, Hubei</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 Hubei MyBull Robot Technology Co., Ltd.
       <a href="/mybull-preview/privacy-policy/">Privacy Policy</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie Settings</button>
@@ -186,7 +203,8 @@
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">Accept</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="Quick actions">
-      <a class="mb-float-btn mb-float-btn--primary" href="/mybull-preview/contact/#inquiry" aria-label="Get a quote" title="Get a quote"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>Quote</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/contact/?inquiryType=project#inquiry" aria-label="Consult a Project" title="Consult a Project"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>Project</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/contact/?inquiryType=partner#inquiry" aria-label="Become a Partner" title="Become a Partner"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>Partner</span></a>
       <a class="mb-float-btn" href="mailto:info@mybull.us" aria-label="Email MyBull" title="info@mybull.us"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>Email</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="Back to top" title="Back to top"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>Top</span></button>
     </aside></body></html>

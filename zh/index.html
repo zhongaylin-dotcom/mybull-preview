@@ -55,11 +55,11 @@ html[data-mb-intro] [data-hero-header] .mb-header-actions > a.mb-btn-primary {or
   page.setAttribute('data-mb-intro','')
 })()
 </script>
-<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);box-shadow:0 calc(-1 * var(--rim)) 0 #fff,var(--rim) calc(-1 * var(--rim)) 0 #acb9cc,var(--rim) 0 0 #a1b0c3,0 var(--rim) 0 #a3b0c3,0 calc(2 * var(--rim)) calc(2 * var(--rim)) #10243e44;pointer-events:none}
+<style>.mb-v6-host{position:relative;isolation:isolate;margin:0;padding:0}.mb-v6-host>mybull-hero{display:block;width:100%;height:max(50vw,100vh);height:max(50vw,100dvh)}.mb-v6-host .mb-v6-seo{position:absolute;top:0;left:0;box-sizing:border-box;transform-origin:0 0;margin:0;padding:0;padding-inline:calc(5 * var(--rim,1px));display:grid;place-items:center;white-space:nowrap;font:700 1.15vw/1.05 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;text-align:center;color:#153653;letter-spacing:.035em;text-shadow:0 -.03em 0 #fff,.04em .045em .015em #8ea0b3,.06em .08em .05em #283f583a;background:linear-gradient(to bottom,#fff 0%,#f6f9ff 24%,#e1e9f3);;pointer-events:none}
 .mb-v6-host .mb-v6-seo:lang(en){font-family:"Arial Narrow","Bahnschrift","Arial",sans-serif;letter-spacing:-.01em;font-weight:700;white-space:normal;text-wrap:balance}
 .mb-v6-host .mb-v6-seo:lang(ja){font-family:"Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;letter-spacing:0}
 .mb-v6-host .mb-v6-seo[data-wall=side]{white-space:normal;text-wrap:balance;line-height:1.08}
-.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;box-shadow:calc(-1 * var(--rim)) var(--post) 0 #798da3,0 var(--post) 0 #c2d0de,var(--rim) var(--post) 0 #94a8bc}
+.mb-v6-host .mb-v6-seo[data-wall=side]::after{content:"";position:absolute;left:4%;bottom:0;height:var(--post);width:1.6%;}
 .mb-v6-host mybull-hero[data-dark] .mb-v6-seo{color:#fff6df;text-shadow:0 0 .35em #ffc1818c,0 .06em .035em #020913;background:linear-gradient(#143155,#0a1c36)}
 .mb-v6-host .mb-v6-seo:not([data-wall]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .mb-v6-host .mb-v6-film{position:absolute;right:max(88px,5%);bottom:3.2%;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;color:white;line-height:1.3;font-size:13px;font-weight:500;border-radius:30px;border:1px solid #ffffff80;background:#142838b8;cursor:pointer}.mb-v6-host .mb-v6-film:hover{background:#e9580b}.mb-v6-host .mb-v6-film svg{width:16px;height:16px}@media(max-aspect-ratio:9/10){.mb-v6-host .mb-v6-film{right:74px;bottom:18px;padding:8px 12px;font-size:12px}}
@@ -110,6 +110,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       <button class="mb-menu-toggle" data-nav-toggle aria-expanded="false" aria-label="切换导航菜单" aria-controls="navigation-menu"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <nav class="mb-nav" aria-label="主导航" data-nav-menu id="navigation-menu">
         <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div>
+        <div class="mb-mobile-ctas"><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry">咨询项目</a><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry">成为合作伙伴</a></div>
         <div class="mb-nav-item">
           <a href="/mybull-preview/zh/products/">产品中心</a>
           <button data-menu-expand aria-expanded="false" aria-controls="submenu-0" aria-label="产品中心"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mb-dropdown" id="submenu-0"><a href="/mybull-preview/zh/products/">全部 16 款机型与对比</a><a href="/mybull-preview/zh/autonomous-tow-tractors/">无人牵引车</a><a href="/mybull-preview/zh/autonomous-forklifts/">平衡重无人叉车</a><a href="/mybull-preview/zh/autonomous-flatbed-amrs/">无人平板车</a><a href="/mybull-preview/zh/oem-navigation-systems/">OEM 导航系统</a></div></div><div class="mb-nav-item">
@@ -124,12 +125,15 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
       </nav>
       <div class="mb-header-actions">
         <button type="button" class="mb-search-toggle" data-search-open aria-haspopup="dialog" aria-label="站内搜索"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
-        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/#inquiry">获取方案报价</a></div>
+        <div class="mb-lang-switcher" data-lang-switcher role="group" aria-label="语言"><a href="/mybull-preview/" hreflang="en" lang="en">EN</a><a href="/mybull-preview/zh/" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="/mybull-preview/ja/" hreflang="ja" lang="ja">日本語</a></div><a class="mb-btn mb-btn-partner-nav" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry">成为合作伙伴</a><a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry">咨询项目</a></div>
     </div></header><main id="main">
     
     <section class="mb-v6-host" aria-label="铁木牛工业物流应用">
       <mybull-hero role="region" aria-label="铁木牛产品与行业方案"><h1 class="mb-v6-seo">自主移动机器人连接仓库与产线</h1></mybull-hero>
-      <button type="button" class="mb-v6-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> 观看品牌宣传片</button>
+      <div class="mb-hero-cinema-inner"><div class="mb-actions">
+        <a class="mb-btn mb-btn-primary" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry">咨询项目<svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button type="button" class="mb-btn mb-btn-ghost-dark mb-btn-film" data-open-brand-film aria-haspopup="dialog"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg> 观看品牌片</button>
+      </div></div>
     </section>
     <div class="mb-proof-strip"><div class="mb-container"><dl class="mb-metrics"><div class="mb-metric">
       <dt>全球累计交付项目</dt><dd>1,000+</dd></div><div class="mb-metric">
@@ -240,7 +244,49 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" data-video-fullscreen aria-label="全屏" aria-pressed="false"></button>
       </div></div>
         <figcaption aria-live="polite"><p data-scenario-caption>真实厂区视频展示铁木牛无人牵引车通过二次定位自动完成拖车精准对位与挂接，全程无需人工介入。</p>
-          <a class="mb-link" href="/mybull-preview/zh/technology/3d-slam-navigation-safety/">查看技术详情 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>行业应用</h2><a class="mb-link" href="/mybull-preview/zh/solutions/">查看全部行业 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/zh/solutions/airport-cargo-towing/">
+          <a class="mb-link" href="/mybull-preview/zh/technology/3d-slam-navigation-safety/">查看技术详情 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption></figure>
+        <div class="mb-yt-showcase" id="youtube-showcase"><div class="mb-yt-head"><h2>YouTube 官方实景视频</h2>
+      <div><a class="mb-link" href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">@mybullrobotics ↗</a><a class="mb-link" href="/mybull-preview/zh/resources/#videos">查看全部 6 支视频 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+      <div class="mb-yt-grid"><article class="mb-yt-card" data-yt-card data-yt-id="PP--tlzCNRk" data-yt-title="25T 无人牵引车 7×24 小时机场货运自动化">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="播放视频：25T 无人牵引车 7×24 小时机场货运自动化">
+              <img src="/mybull-preview/media/yt-airport-25t-tug.webp?v=62" alt="25T 无人牵引车 7×24 小时机场货运自动化" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">机场货运</span><time datetime="2026-12-16">2026-12-16</time></div>
+            <h3>25T 无人牵引车 7×24 小时机场货运自动化</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=PP--tlzCNRk" target="_blank" rel="noopener noreferrer">前往 YouTube 观看 ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="kGP2GiOXaNk" data-yt-title="TMN-T60-CE 6T 认证无人牵引车全天候厂区转运">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="播放视频：TMN-T60-CE 6T 认证无人牵引车全天候厂区转运">
+              <img src="/mybull-preview/media/yt-ce-6t-tow-tractor.webp?v=62" alt="TMN-T60-CE 6T 认证无人牵引车全天候厂区转运" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">CE 认证</span><time datetime="2026-12-18">2026-12-18</time></div>
+            <h3>TMN-T60-CE 6T 认证无人牵引车全天候厂区转运</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=kGP2GiOXaNk" target="_blank" rel="noopener noreferrer">前往 YouTube 观看 ↗</a>
+          </div>
+        </article><article class="mb-yt-card" data-yt-card data-yt-id="2k0AyFZtJe8" data-yt-title="雨雪全天候无人搬运车不打滑连续作业实测">
+          <div class="mb-yt-stage" data-yt-stage>
+            <button type="button" class="mb-yt-trigger" data-yt-play aria-label="播放视频：雨雪全天候无人搬运车不打滑连续作业实测">
+              <img src="/mybull-preview/media/yt-all-weather-rain-snow.webp?v=62" alt="雨雪全天候无人搬运车不打滑连续作业实测" width="960" height="540" loading="lazy" decoding="async">
+              <span class="mb-yt-play-badge" aria-hidden="true"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg></span>
+              <span class="mb-yt-tag">YouTube</span>
+            </button>
+          </div>
+          <div class="mb-yt-body">
+            <div class="mb-yt-meta"><span class="mb-meta">全天候</span><time datetime="2026-12-08">2026-12-08</time></div>
+            <h3>雨雪全天候无人搬运车不打滑连续作业实测</h3>
+            <a class="mb-yt-ext" href="https://www.youtube.com/watch?v=2k0AyFZtJe8" target="_blank" rel="noopener noreferrer">前往 YouTube 观看 ↗</a>
+          </div>
+        </article></div></div></div></section><section class="mb-section " id="cases"><div class="mb-container"><div class="mb-section-head"><h2>行业应用</h2><a class="mb-link" href="/mybull-preview/zh/solutions/">查看全部行业 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="mb-case-gallery"><a class="mb-case-tile" href="/mybull-preview/zh/solutions/airport-cargo-towing/">
           <img src="/mybull-preview/media/airport-cargo-handling-cargo-towing.webp?v=62" alt="机场货运自动化路线上的无人牵引车从海关查验区向货站运送货物" width="1080" height="720" loading="lazy" decoding="async">
           <div class="mb-case-overlay">
             <h3>机场货运与地面保障</h3>
@@ -476,15 +522,30 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
           </details>
         </div>
         <form class="mb-rfq-form" data-rfq-form data-endpoint="/api/inquiry" method="post" action="/mybull-preview/api/inquiry">
-      <input type="hidden" name="source" value="/zh/"><div class="mb-fields">
+      <div class="mb-inquiry-tracks" role="tablist" aria-label="咨询类型" data-inquiry-tabs>
+        <button type="button" role="tab" id="inquiry-tab-project" aria-controls="inquiry-fields"
+          data-inquiry-track="project" data-submit-label="提交项目咨询" aria-selected="true" tabindex="0">
+          <strong>咨询项目</strong><span>车型选型、路线评估与报价</span>
+        </button><button type="button" role="tab" id="inquiry-tab-partner" aria-controls="inquiry-fields"
+          data-inquiry-track="partner" data-submit-label="提交合作申请" aria-selected="false" tabindex="-1">
+          <strong>成为合作伙伴</strong><span>区域代理、系统集成与 OEM</span>
+        </button>
+      </div>
+      <input type="hidden" name="inquiryTrack" value="project" data-inquiry-track-input>
+      <input type="hidden" name="source" value="/zh/">
+      <div class="mb-fields" id="inquiry-fields" role="tabpanel" aria-labelledby="inquiry-tab-project">
+      <label class="mb-field mb-wide" data-partner-only hidden><span>合作伙伴类型</span>
+        <select name="partnerRole" disabled><option value="">请选择合作伙伴类型</option><option value="distributor">区域代理商</option><option value="integrator">系统集成总包商</option><option value="oem-partner">OEM 车厂与联合投标伙伴</option></select>
+      </label>
       <label class="mb-field"><span>姓名 *</span><input type="text" name="name" placeholder="您的称呼" autocomplete="name" maxlength="180" required></label>
       <label class="mb-field"><span>企业邮箱 *</span><input type="email" name="email" placeholder="name@company.com" autocomplete="email" maxlength="180" required></label>
       <label class="mb-field"><span>公司名称 *</span><input type="text" name="company" placeholder="所属企业或工厂名称" autocomplete="organization" maxlength="180" required></label>
       <label class="mb-field"><span>国家 / 所在地区 *</span><input type="text" name="country" placeholder="如：中国 / 德国 / 美国" autocomplete="country-name" maxlength="180" required></label>
       
-      <label class="mb-field mb-wide"><span>项目详情补充</span><textarea rows="2" name="notes" maxlength="4000" placeholder="请简述单次载重、托盘/料车尺寸、单程距离、坡度与班次要求"></textarea></label>
+      <label class="mb-field mb-wide"><span>项目详情补充</span><textarea rows="2" name="notes" maxlength="4000" placeholder="请简述单次载重、托盘/料车尺寸、单程距离、坡度与班次要求"
+        data-partner-label="合作需求" data-partner-placeholder="请介绍您的业务区域、服务行业和合作意向"></textarea></label>
       </div><label class="mb-honey" aria-hidden="true">请留空<input name="company_website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="mb-btn mb-btn-primary">提交项目咨询 <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="submit" class="mb-btn mb-btn-primary"><span data-inquiry-submit>提交项目咨询</span> <svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <p class="mb-note mb-privacy-note">提交即表示您同意我们的《<a class="mb-inline-link" href="/mybull-preview/zh/privacy-policy/">隐私政策</a>》。</p>
       <p class="mb-note">当前为本地预览模式，表单记录将保存至本机。</p>
       <div data-rfq-status role="status" tabindex="-1" hidden></div>
@@ -499,6 +560,7 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <a href="mailto:info@mybull.us">info@mybull.us</a><a href="tel:+12488102552">+1 (248) 810-2552</a></div><div><strong>东京</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a></div><div><strong>湖北武汉</strong>
         <a href="mailto:marketing@mybull.com">marketing@mybull.com</a><a href="tel:4006302666">400-630-2666</a></div></div>
+      <div class="mb-footer-social"><a href="https://www.youtube.com/@mybullrobotics" target="_blank" rel="noopener noreferrer">YouTube (@mybullrobotics) ↗</a></div>
       <div class="mb-legal">© 2026 湖北铁木牛智能机器人有限公司
       <a href="/mybull-preview/zh/privacy-policy/">隐私政策</a>
       <button type="button" class="mb-cookie-reopen" data-cookie-reopen>Cookie 设置</button>
@@ -548,7 +610,8 @@ body:has(.mb-v6-host):has([data-hero-header]:not(.is-scrolled)) .mb-float-dock{v
         <button type="button" class="mb-btn mb-btn-primary" data-cookie-choice="accepted">同意全部</button>
       </div>
     </aside><aside class="mb-float-dock" data-float-dock aria-label="快捷入口">
-      <a class="mb-float-btn mb-float-btn--primary" href="#inquiry" aria-label="获取报价" title="获取报价"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>询价</span></a>
+      <a class="mb-float-btn mb-float-btn--accent" data-open-inquiry-track="project" href="/mybull-preview/zh/contact/?inquiryType=project#inquiry" aria-label="咨询项目" title="咨询项目"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4ZM8 8h8m-8 4h5"/></svg><span>咨询项目</span></a>
+      <a class="mb-float-btn mb-float-btn--dark" data-open-inquiry-track="partner" href="/mybull-preview/zh/contact/?inquiryType=partner#inquiry" aria-label="成为合作伙伴" title="成为合作伙伴"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/></svg><span>成为伙伴</span></a>
       <a class="mb-float-btn" href="mailto:marketing@mybull.com" aria-label="发送邮件" title="marketing@mybull.com"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><span>邮件</span></a>
       <button type="button" class="mb-float-btn" data-back-to-top hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="mb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>顶部</span></button>
     </aside></body></html>
