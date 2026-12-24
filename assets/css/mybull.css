@@ -641,20 +641,74 @@ code {display:inline-block;font-size:.9rem;overflow-wrap:anywhere;font-weight:50
 .mb-certificate img,.mb-wp-image[src*="cert-"] {width:100%;max-height:360px;object-fit:contain}
 .mb-certificate>a>.mb-icon {position:absolute;bottom:0;right:0;padding:8px;width:38px;height:38px;background:var(--mb-dark-bg);color:white}
 
-/* Official brochures and specifications */
-.mb-download-grid {display:flex;flex-wrap:wrap;gap:var(--mb-gap)}
-.mb-download-card {
-  flex:1 1 calc((100% - 2 * var(--mb-gap))/3);min-width:0;display:flex;flex-direction:column;align-items:start;
-  padding:clamp(20px,2vw,30px);border:1px solid var(--mb-border);border-radius:var(--mb-radius);background:var(--mb-white)
-}
-.mb-download-card:is(:hover,:focus-within) {border-color:var(--mb-ink)}
-.mb-download-meta {display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;width:100%;margin-bottom:20px}
-.mb-download-size {background:var(--mb-surface);font:500 .78rem/1.5 var(--mb-mono);padding:4px 8px;border-radius:var(--mb-radius)}
-.mb-download-card p {font-size:.95rem;margin-bottom:24px}
-.mb-download-card a {margin-top:auto;min-height:42px}
+/* Document library and product shortcuts */
+.mb-head-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px}
+.mb-head-links .mb-link+.mb-link {color:var(--mb-muted);font-weight:500}
 .mb-pdf-link {text-align:left;overflow-wrap:anywhere}
-.mb-download-card .mb-pdf-link {justify-content:flex-start;width:100%;border-top:1px solid var(--mb-border);padding-top:14px}
-.mb-download-card .mb-icon {color:var(--mb-ink);width:1.3em;height:1.3em}
+.mb-doc-hero,.mb-doc-request,.mb-download-banner {background:#F7F7F5}
+.mb-doc-hero .mb-split {grid-template-columns:minmax(0,1fr) 26%}
+.mb-doc-hero .mb-product-art {aspect-ratio:auto;height:clamp(208px,20vw,288px);background:transparent}
+.mb-doc-hero .mb-product-art img {object-fit:contain}
+.mb-doc-library {padding-block:clamp(36px,4vw,64px)}
+.mb-doc-library h2 {font-size:clamp(1.5rem,2.1vw,2rem)}
+.mb-doc-filters {
+  display:flex;gap:clamp(16px,2.5vw,40px);margin-top:22px;border-bottom:1px solid var(--mb-border)
+}
+.mb-doc-filters button {
+  padding-block:14px;margin-bottom:-1px;border-bottom:2px solid transparent;
+  font-size:.94rem;font-weight:600;line-height:1.4;color:var(--mb-muted);text-wrap:balance
+}
+.mb-doc-filters button span {font:500 .8rem var(--mb-mono);white-space:nowrap}
+.mb-doc-filters button:is(:hover,:focus-visible,[aria-selected=true]) {color:var(--mb-ink);border-color:var(--mb-accent)}
+.mb-doc-row {
+  display:grid;grid-template-columns:minmax(156px,18%) minmax(0,1fr) 184px;gap:clamp(20px,3vw,48px);
+  padding-block:clamp(24px,2.5vw,40px);border-bottom:1px solid var(--mb-border)
+}
+.mb-doc-meta {display:flex;flex-direction:column;align-items:start;gap:10px}
+.mb-doc-meta .mb-meta {font-weight:600;color:var(--mb-ink)}
+.mb-doc-access {border-radius:var(--mb-radius);padding:4px 9px;font-size:.76rem;line-height:1.4;font-weight:600}
+.mb-doc-access--direct {border:1px solid var(--mb-border);background:var(--mb-white)}
+.mb-doc-access--gated {border:1px solid var(--mb-ink);background:var(--mb-ink);color:var(--mb-white)}
+.mb-doc-spec {font:500 .8rem/1.5 var(--mb-mono);color:var(--mb-muted)}
+.mb-doc-body p,.mb-doc-request p {margin-block:9px 0;font-size:.95rem;max-width:76ch}
+.mb-doc-related {display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.mb-doc-related a {
+  padding:5px 10px;font-size:.8rem;font-weight:500;line-height:1.4;overflow-wrap:anywhere;text-wrap:balance;
+  border:1px solid var(--mb-border);border-radius:var(--mb-radius)
+}
+.mb-doc-related a:is(:hover,:focus-visible) {border-color:var(--mb-ink);background:#F7F7F5}
+.mb-doc-action {align-self:center}
+.mb-doc-action .mb-btn {width:100%;padding-inline:12px}
+.mb-doc-action .mb-btn:is(:hover,:focus-visible) .mb-icon,.mb-download-quick .mb-link:is(:hover,:focus-visible) .mb-icon {transform:translateY(2px)}
+.mb-doc-request,.mb-download-banner {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--mb-gap);
+  padding:clamp(20px,2.5vw,36px);border:1px solid var(--mb-border);border-radius:var(--mb-radius)
+}
+.mb-doc-request {margin-top:36px}
+.mb-download-strip {padding-block:clamp(36px,4vw,64px)}
+.mb-download-banner {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) auto}
+.mb-download-banner h2 {font-size:clamp(1.2rem,1.55vw,1.5rem);line-height:1.25}
+.mb-download-quick {display:grid;justify-items:start;gap:4px}
+.mb-download-quick .mb-link {font-size:.91rem;line-height:1.45;justify-content:start}
+@media(max-width:940px) {
+  .mb-doc-filters {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .mb-doc-filters button {font-size:.86rem}
+  .mb-doc-row {grid-template-columns:minmax(0,1fr) 168px;gap:14px 20px}
+  .mb-doc-meta {grid-column:1/-1;flex-flow:row wrap;align-items:center;gap:6px 14px}
+  .mb-download-banner {grid-template-columns:minmax(0,1fr) auto}
+  .mb-download-banner>div:first-child {grid-column:1/-1}
+}
+@media(max-width:760px) {
+  .mb-doc-hero .mb-split,.mb-doc-row,.mb-doc-request,.mb-download-banner {grid-template-columns:minmax(0,1fr)}
+  .mb-doc-hero .mb-product-art {display:none}
+  .mb-doc-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;border:0;margin-bottom:6px}
+  .mb-doc-filters button {padding:8px 4px;min-height:44px;font-size:.82rem;border:1px solid var(--mb-border);margin:0}
+  .mb-doc-filters button:first-child {grid-column:1/-1}
+  .mb-doc-filters button[aria-selected=true] {background:#F7F7F5}
+  .mb-doc-meta {gap:6px 12px}
+  .mb-download-quick {gap:10px}
+  .mb-head-links {column-gap:14px}
+}
 
 /* Specifications and comparison */
 .mb-filters,.mb-product-filters {display:flex;gap:16px;align-items:end;flex-wrap:wrap}
@@ -1126,9 +1180,6 @@ dialog[open]::backdrop {animation:mbBackdropIn .3s var(--mb-glide)}
   .mb-studio-showcase {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:940px) {
-  .mb-download-card {flex-basis:calc((100% - var(--mb-gap))/2)}
-  .mb-product-bar .mb-pdf-link span {display:none}
-  .mb-product-bar .mb-pdf-link::after {content:"PDF"}
   .mb-factory-grid,.mb-reading {grid-template-columns:minmax(0,1fr);gap:30px}
   .mb-factory-grid .mb-cover {aspect-ratio:2}
   .mb-reading .mb-toc,.mb-product-bar~* .mb-toc {position:static;max-height:none}
@@ -1204,7 +1255,6 @@ dialog[open]::backdrop {animation:mbBackdropIn .3s var(--mb-glide)}
   .mb-scenes-menu,.mb-scenario-list,.mb-scenario-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
   .mb-field-video {grid-template-columns:minmax(0,1fr);gap:0}
   .mb-field-video figcaption {padding:20px}
-  .mb-download-card {flex-basis:100%}
   .mb-certificate>a {width:190px;margin:0 auto 12px}
   .mb-filters {gap:12px}
   .mb-filters>.mb-field:first-child,.mb-wp-controls label {flex-basis:100%}
@@ -1219,8 +1269,10 @@ dialog[open]::backdrop {animation:mbBackdropIn .3s var(--mb-glide)}
   .mb-product-bar strong {display:none}
   .mb-product-bar .mb-btn {font-size:.78rem;padding:8px 10px}
   .mb-product-bar .mb-icon {margin-right:1px}
-  .mb-product-bar .mb-container>:is(button,a) {text-align:center;text-wrap:balance;line-height:1.3}
+  .mb-product-bar .mb-container>:is(button,a) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-wrap:balance;line-height:1.3}
   .mb-product-bar .mb-pdf-link,.mb-product-bar .mb-btn {flex:none}
+  .mb-spec-files {gap:8px;padding-right:max(0px,48px - var(--mb-gutter))}
+  .mb-spec-files .mb-link {font-size:.85rem;gap:5px}
   .mb-table {font-size:.86rem}
   .mb-table th,.mb-table td {padding:11px;overflow-wrap:anywhere}
   .mb-roi .mb-fields {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:14px}
@@ -1300,6 +1352,8 @@ dialog[open]::backdrop {animation:mbBackdropIn .3s var(--mb-glide)}
   [data-scenario-btn] {padding-block:8px}
 }
 @media(max-width:375px) {
+  .mb-product-bar .mb-pdf-link span {display:none}
+  .mb-product-bar .mb-pdf-link::after {content:"PDF"}
   :root:lang(zh-CN) .mb-brand {font-size:16px}
   :root {--mb-gutter:15px}
   .mb-header .mb-btn .mb-icon,.mb-product-bar .mb-icon {display:none}
@@ -1328,7 +1382,8 @@ dialog[open]::backdrop {animation:mbBackdropIn .3s var(--mb-glide)}
 /* Match the scene's mobile gutter so the fixed dock never covers a video or form control. */
 @media(max-width:1200px) {
   .mb-float-dock {right:8px}
-  :is(.mb-field-band,#videos,#inquiry,.mb-section:has(.mb-cta))>.mb-container {padding-right:max(0px,68px - var(--mb-gutter))}
+  :is(.mb-field-band,#videos,#inquiry,.mb-section:has(.mb-cta),.mb-doc-hero,.mb-doc-library,.mb-download-strip)>.mb-container,
+  .mb-head-links,.mb-page-hero .mb-actions:has([href$="/downloads/"]) {padding-right:max(0px,68px - var(--mb-gutter))}
 }
 @media(max-width:420px) {
   .mb-header>.mb-container,.mb-header-actions {gap:4px}

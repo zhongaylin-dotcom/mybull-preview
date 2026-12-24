@@ -434,6 +434,44 @@
     fromHash();
   }
 
+  function docFilters() {
+    const filters = one('[data-doc-filters]');
+    const panel = one('[data-doc-panel]');
+    if (!filters || !panel) return;
+    const tabs = all('[data-doc-filter]', filters);
+    const empty = one('[data-doc-empty]', panel);
+    function show(tab) {
+      const group = tab.dataset.docFilter;
+      const rows = all('[data-doc-group]', panel);
+      const counts = {all:rows.length};
+      select(tabs, tab);
+      panel.setAttribute('aria-labelledby', tab.id);
+      rows.forEach(row => {
+        const key = row.dataset.docGroup;
+        counts[key] = (counts[key] || 0) + 1;
+        row.hidden = group !== 'all' && key !== group;
+        row.classList.toggle('is-active', !row.hidden);
+      });
+      tabs.forEach(button => setText('span', `(${counts[button.dataset.docFilter] || 0})`, button));
+      if (empty) empty.hidden = counts[group] > 0;
+    }
+    function fromHash() {
+      const hash = location.hash.slice(1);
+      const group = !hash || hash === 'document-library' ? 'all' : hash;
+      const tab = tabs.find(button => button.dataset.docFilter === group);
+      if (!tab) return;
+      show(tab);
+      if (group !== 'all') filters.scrollIntoView({behavior:'instant', block:'start'});
+    }
+    bindChoices(tabs, tab => {
+      show(tab);
+      const group = tab.dataset.docFilter;
+      history.replaceState(history.state, '', group === 'all' ? '#document-library' : '#' + group);
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
   // Preserve the intrinsic ratio when a switcher changes media.
   function swap(image, button, src, alt) {
     const {width, height} = button.dataset;
@@ -671,7 +709,7 @@
         stage.replaceChildren(frame);
         restore = () => stage.replaceChildren(button);
         frame.focus({preventScroll:true});
-        conversion('mybull_youtube_play',{videoId:id,title});
+        trackEvent('mybull_youtube_play',{videoId:id,title});
       });
     });
   }
@@ -903,7 +941,7 @@
     return messages[type]?.[lang];
   }
 
-  function conversion(event, details) {
+  function trackEvent(event, details) {
     // A missing or failing third-party script must never change a form's outcome.
     try {
       if (Array.isArray(window.dataLayer)) window.dataLayer.push({event,lang,...details});
@@ -912,14 +950,18 @@
     } catch { /* Analytics is optional. */ }
   }
 
-  function contactClick(event) {
+  function trackLinkClick(event) {
     const link = event.target.closest?.('a[href]');
     if (!link) return;
+    if (link.matches('[data-direct-download]')) {
+      trackEvent('mybull_pdf_direct', {doc_id:link.dataset.docId, locale:lang});
+      return;
+    }
     let channel;
     if (link.protocol === 'mailto:') channel = 'email';
     else if (link.protocol === 'tel:') channel = 'phone';
     else if (link.protocol === 'whatsapp:' || /(^|\.)(wa\.me|whatsapp\.com)$/.test(link.hostname)) channel = 'whatsapp';
-    if (channel) conversion('mybull_contact_click',{channel});
+    if (channel) trackEvent('mybull_contact_click',{channel});
   }
 
   const typoDomains = {
@@ -1024,7 +1066,7 @@
     const notesLabel = notes?.labels[0]?.querySelector('span');
     const projectNotes = notesLabel?.textContent;
     const projectPlaceholder = notes?.placeholder;
-    const type = params.get('inquiryType');
+    const type = params.get('inquiryType') || params.get('track');
     if (role && partnerRequest(type)) role.value = type;
     const initial = type === 'partner' || role?.value ? 'partner' : 'project';
     let suggestion = '';
@@ -1074,7 +1116,7 @@
     const status = one('[data-rfq-status]',form) || one('[data-rfq-status]');
     const send = one('[type="submit"]',form);
     const valid = formValidation(form);
-    for (const [key,name] of [['model','model'],['industry','industry'],['roi','notes']]) {
+    for (const [key,name] of [['model','model'],['industry','industry'],['note','notes'],['roi','notes']]) {
       const field = form.elements.namedItem(name);
       const value = params.get(key)?.trim().slice(0,name === 'notes' ? 4000 : 200);
       if (!value || !field) continue;
@@ -1128,7 +1170,7 @@
           return;
         }
         success = true;
-        conversion('mybull_rfq_submit',{model:values.model || '',industry:values.industry || ''});
+        trackEvent('mybull_rfq_submit',{model:values.model || '',industry:values.industry || ''});
         form.classList.add('is-submitted');
         const id = data.id || data.data?.id;
         notify('success',id && rfq.successPrefix ? rfq.successPrefix + id + rfq.successSuffix :
@@ -1334,7 +1376,7 @@
           }
           markUnlocked();
           showUnlocked();
-          conversion('mybull_pdf_unlock',{model:current.model,pdf:current.pdfUrl});
+          trackEvent('mybull_pdf_unlock',{model:current.model,pdf:current.pdfUrl});
         } catch {
           notify('error', network);
         } finally {
@@ -1350,7 +1392,7 @@
   }
 
   function init() {
-    document.addEventListener('click',contactClick);
+    document.addEventListener('click',trackLinkClick);
     navigation();
     siteSearch();
     cookiePreferences();
@@ -1363,6 +1405,7 @@
     all('.mb-hero, .mb-studio-showcase').forEach(heroModels);
     all('[data-tab-group]').forEach(tabs);
     insightFilters();
+    docFilters();
     galleries();
     liteYouTube();
     products();
